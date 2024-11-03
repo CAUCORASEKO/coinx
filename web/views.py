@@ -150,15 +150,7 @@ def dashboard_view(request):
     if not user_profile.api_key_encrypted or not user_profile.api_secret_encrypted:
         # Jos avaimet puuttuvat, ohjaa API-avainten päivityssivulle
         messages.info(request, 'Päivitä API-avaimesi päästäksesi hallintapaneeliin.')
-        return redirect('update_api_keys')
-
-    # Variables inicializadas como None en lugar de 0 para detectar errores
-    spot_balance = None
-    futures_balance = None
-    portfolio_change = None
-    portfolio_change_percentage = None
-    coins = []
-    coins_count = 0
+        return redirect('update_api_keys')  # Varmista, että 'update_api_keys' on määritelty URL-tiedostossasi
 
     try:
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
@@ -183,6 +175,7 @@ def dashboard_view(request):
         portfolio_change_percentage = (portfolio_change / spot_balance) * 100 if spot_balance != 0 else 0
 
         # Hae Spot-tilin kolikkotiedot
+        coins = []
         for asset in account_info['balances']:
             if float(asset['free']) > 0:
                 symbol = asset['asset']
@@ -201,16 +194,21 @@ def dashboard_view(request):
                             'price_24h': price
                         })
                     except Exception as e:
-                        logger.error(f"Error fetching data for {symbol}: {e}")
+                        logger.error(f"Virhe kolikkotietojen hakemisessa {symbol}: {e}")
 
         coins_count = len(coins)
 
     except Exception as e:
-        # Loggear el error y mostrar un mensaje informativo sin cambiar valores a 0
-        logger.error(f"Error fetching account data from Binance or decrypting: {e}")
-        messages.error(request, 'There was an error retrieving your account data. Please try again later or check your API settings.')
+        # Käsittele virheet, kuten purku- tai API-yhteysvirheet
+        logger.error(f"Virhe tietojen hakemisessa Binancesta tai salauksessa: {e}")
+        spot_balance = 0
+        futures_balance = 0
+        portfolio_change = 0
+        portfolio_change_percentage = 0
+        coins = []
+        coins_count = 0
 
-    # Renderizar el dashboard sin reemplazar datos reales por 0 en caso de error
+    # Renderöi hallintapaneelisivu käyttäjän tiedoilla
     return render(request, 'web/dashboard.html', {
         'spot_balance': spot_balance,
         'futures_balance': futures_balance,
@@ -220,6 +218,33 @@ def dashboard_view(request):
         'coins_count': coins_count,
     })
 
+
+# Näkymä API-avainten päivittämiseen
+@login_required  # Varmistaa, että käyttäjä on kirjautunut sisään ennen tämän toiminnon käyttämistä
+def update_api_keys(request):
+    # Tarkistetaan, onko tämä POST-pyyntö, eli lähetettiinkö lomake
+    if request.method == 'POST':
+        form = ApiKeyForm(request.POST)  # Luodaan lomakeobjekti käyttäjän syöttämistä tiedoista
+        # Tarkistetaan, onko lomake oikein täytetty ja validoitu
+        if form.is_valid():
+            # Hae kirjautuneen käyttäjän profiili
+            user_profile = UserProfile.objects.get(user=request.user)
+            fernet = Fernet(settings.ENCRYPTION_KEY)  # Käytetään salausavainta tietojen salaamiseen
+
+            # Salaa ja tallenna API-avain käyttäjäprofiiliin
+            user_profile.api_key_encrypted = fernet.encrypt(form.cleaned_data['api_key'].encode('utf-8'))
+            # Salaa ja tallenna API-salaisuus käyttäjäprofiiliin
+            user_profile.api_secret_encrypted = fernet.encrypt(form.cleaned_data['api_secret'].encode('utf-8'))
+            user_profile.save()  # Tallennetaan päivitykset tietokantaan
+
+            # Näytetään käyttäjälle onnistumisviesti
+            messages.success(request, 'API-avaimesi on päivitetty.')
+            return redirect('dashboard')  # Ohjaa käyttäjä takaisin hallintapaneeliin päivityksen jälkeen
+    else:
+        form = ApiKeyForm()  # Jos pyyntö ei ole POST, luodaan tyhjä lomake käyttäjän täytettäväksi
+
+    # Renderöi (näyttää) update_api_keys.html-mallin, jossa on lomake
+    return render(request, 'web/update_api_keys.html', {'form': form})
 
 
 # -----------------------------
