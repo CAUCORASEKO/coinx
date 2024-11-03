@@ -147,7 +147,6 @@ def dashboard_view(request):
 
     # Tarkista, ovatko API-avaimet tyhjiä tai puuttuvat
     if not user_profile.api_key_encrypted or not user_profile.api_secret_encrypted:
-        # Jos avaimet puuttuvat, ohjaa API-avainten päivityssivulle
         messages.info(request, 'Päivitä API-avaimesi päästäksesi hallintapaneeliin.')
         return redirect('update_api_keys')
 
@@ -155,30 +154,25 @@ def dashboard_view(request):
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
         fernet = Fernet(settings.ENCRYPTION_KEY)
 
-        # Purkaa salattu API-avain ja API-salaisuus
-        api_key = fernet.decrypt(user_profile.api_key_encrypted.encode()).decode('utf-8')
-        api_secret = fernet.decrypt(user_profile.api_secret_encrypted.encode()).decode('utf-8')
+        # Purkaa salattu API-avain ja API-salaisuus (elimina el uso de `.encode()` aquí)
+        api_key = fernet.decrypt(user_profile.api_key_encrypted).decode('utf-8')
+        api_secret = fernet.decrypt(user_profile.api_secret_encrypted).decode('utf-8')
         logger.info("Successfully decrypted API keys.")
 
-        # Luo Binance-asiakas käyttäjän API-avaimilla
+        # Inicializa el cliente de Binance
         client = FuturesClient(api_key, api_secret)
         logger.info("Initialized Binance client.")
 
+        # Continúa con la lógica de obtención de datos de la cuenta...
+
         # Hae käyttäjän Spot-tilin saldo
         account_info = client.get_account()
-        logger.info(f"Account info retrieved: {account_info}")
-
         spot_balance = sum(float(asset['free']) for asset in account_info['balances'] if float(asset['free']) > 0)
-        logger.info(f"Spot balance calculated: {spot_balance}")
-
-        # Hae käyttäjän Futures-tilin saldo
         futures_balance = sum(float(balance['balance']) for balance in client.futures_account_balance() if balance['asset'] == 'USDT')
-        logger.info(f"Futures balance calculated: {futures_balance}")
 
-        # Laske portfolion muutos ja prosentuaalinen muutos
+        # Calcula el cambio de portafolio
         portfolio_change = futures_balance - spot_balance
         portfolio_change_percentage = (portfolio_change / spot_balance) * 100 if spot_balance != 0 else 0
-        logger.info(f"Portfolio change: {portfolio_change}, Portfolio change percentage: {portfolio_change_percentage}")
 
         # Hae Spot-tilin kolikkotiedot
         coins = []
@@ -187,7 +181,6 @@ def dashboard_view(request):
                 symbol = asset['asset']
                 if symbol != 'USDT':
                     try:
-                        # Hae kolikon hinta USDT-parina
                         ticker = client.get_symbol_ticker(symbol=symbol + 'USDT')
                         price = float(ticker['price'])
                         coins.append({
@@ -199,17 +192,14 @@ def dashboard_view(request):
                             'price': price,
                             'price_24h': price
                         })
-                        logger.info(f"Added coin data for {symbol}: {price}")
                     except Exception as e:
                         logger.error(f"Error fetching price data for {symbol}: {e}")
 
         coins_count = len(coins)
 
     except Exception as e:
-        # Käsittele virheet, kuten purku- tai API-yhteysvirheet
         logger.error(f"Error fetching data from Binance or decrypting keys: {e}")
         messages.error(request, 'There was an error retrieving your account data. Please check your API settings and try again.')
-        # En caso de error, renderiza el dashboard sin datos de cuenta
         return render(request, 'web/dashboard.html', {
             'spot_balance': None,
             'futures_balance': None,
@@ -219,7 +209,6 @@ def dashboard_view(request):
             'coins_count': 0,
         })
 
-    # Renderöi hallintapaneelisivu käyttäjän tiedoilla
     return render(request, 'web/dashboard.html', {
         'spot_balance': spot_balance,
         'futures_balance': futures_balance,
@@ -228,6 +217,7 @@ def dashboard_view(request):
         'coins': coins,
         'coins_count': coins_count,
     })
+
 
 
 
