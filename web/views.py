@@ -206,6 +206,7 @@ def dashboard_view(request):
         portfolio_change = 0
         portfolio_change_percentage = 0
         coins = []
+        coins_count = 0
 
     # Renderöi hallintapaneelisivu käyttäjän tiedoilla
     return render(request, 'web/dashboard.html', {
@@ -216,8 +217,6 @@ def dashboard_view(request):
         'coins': coins,
         'coins_count': coins_count,
     })
-
-
 
 
 # Näkymä API-avainten päivittämiseen
@@ -246,7 +245,6 @@ def update_api_keys(request):
 
     # Renderöi (näyttää) update_api_keys.html-mallin, jossa on lomake
     return render(request, 'web/update_api_keys.html', {'form': form})
-
 
 
 # -----------------------------
@@ -390,3 +388,4 @@ def create_payment(request, plan):
 def payment_history(request):
     payments = Payment.objects.filter(user=request.user).order_by('-created_at')
     return render(request, 'web/payments/payment_history.html', {'payments': payments})
+
