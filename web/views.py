@@ -140,7 +140,6 @@ def confirm_email(request, token):
 # Dashboard-näkymät
 # --------------------------
 
-
 @login_required
 def dashboard_view(request):
     # Hae käyttäjän profiili
@@ -150,7 +149,7 @@ def dashboard_view(request):
     if not user_profile.api_key_encrypted or not user_profile.api_secret_encrypted:
         # Jos avaimet puuttuvat, ohjaa API-avainten päivityssivulle
         messages.info(request, 'Päivitä API-avaimesi päästäksesi hallintapaneeliin.')
-        return redirect('update_api_keys')  # Varmista, että 'update_api_keys' on määritelty URL-tiedostossasi
+        return redirect('update_api_keys')
 
     try:
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
@@ -159,20 +158,27 @@ def dashboard_view(request):
         # Purkaa salattu API-avain ja API-salaisuus
         api_key = fernet.decrypt(user_profile.api_key_encrypted.encode()).decode('utf-8')
         api_secret = fernet.decrypt(user_profile.api_secret_encrypted.encode()).decode('utf-8')
+        logger.info("Successfully decrypted API keys.")
 
         # Luo Binance-asiakas käyttäjän API-avaimilla
         client = FuturesClient(api_key, api_secret)
+        logger.info("Initialized Binance client.")
 
         # Hae käyttäjän Spot-tilin saldo
         account_info = client.get_account()
+        logger.info(f"Account info retrieved: {account_info}")
+
         spot_balance = sum(float(asset['free']) for asset in account_info['balances'] if float(asset['free']) > 0)
+        logger.info(f"Spot balance calculated: {spot_balance}")
 
         # Hae käyttäjän Futures-tilin saldo
         futures_balance = sum(float(balance['balance']) for balance in client.futures_account_balance() if balance['asset'] == 'USDT')
+        logger.info(f"Futures balance calculated: {futures_balance}")
 
         # Laske portfolion muutos ja prosentuaalinen muutos
         portfolio_change = futures_balance - spot_balance
         portfolio_change_percentage = (portfolio_change / spot_balance) * 100 if spot_balance != 0 else 0
+        logger.info(f"Portfolio change: {portfolio_change}, Portfolio change percentage: {portfolio_change_percentage}")
 
         # Hae Spot-tilin kolikkotiedot
         coins = []
@@ -193,20 +199,25 @@ def dashboard_view(request):
                             'price': price,
                             'price_24h': price
                         })
+                        logger.info(f"Added coin data for {symbol}: {price}")
                     except Exception as e:
-                        logger.error(f"Virhe kolikkotietojen hakemisessa {symbol}: {e}")
+                        logger.error(f"Error fetching price data for {symbol}: {e}")
 
         coins_count = len(coins)
 
     except Exception as e:
         # Käsittele virheet, kuten purku- tai API-yhteysvirheet
-        logger.error(f"Virhe tietojen hakemisessa Binancesta tai salauksessa: {e}")
-        spot_balance = 0
-        futures_balance = 0
-        portfolio_change = 0
-        portfolio_change_percentage = 0
-        coins = []
-        coins_count = 0
+        logger.error(f"Error fetching data from Binance or decrypting keys: {e}")
+        messages.error(request, 'There was an error retrieving your account data. Please check your API settings and try again.')
+        # En caso de error, renderiza el dashboard sin datos de cuenta
+        return render(request, 'web/dashboard.html', {
+            'spot_balance': None,
+            'futures_balance': None,
+            'portfolio_change': None,
+            'portfolio_change_percentage': None,
+            'coins': [],
+            'coins_count': 0,
+        })
 
     # Renderöi hallintapaneelisivu käyttäjän tiedoilla
     return render(request, 'web/dashboard.html', {
@@ -217,6 +228,7 @@ def dashboard_view(request):
         'coins': coins,
         'coins_count': coins_count,
     })
+
 
 
 # Näkymä API-avainten päivittämiseen
