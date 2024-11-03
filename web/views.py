@@ -154,16 +154,26 @@ def dashboard_view(request):
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
         fernet = Fernet(settings.ENCRYPTION_KEY)
 
-        # Purkaa salattu API-avain ja API-salaisuus (elimina el uso de `.encode()` aquí)
-        api_key = fernet.decrypt(user_profile.api_key_encrypted).decode('utf-8')
-        api_secret = fernet.decrypt(user_profile.api_secret_encrypted).decode('utf-8')
+        # Convertimos las claves cifradas a `bytes` en caso de ser necesario
+        api_key_encrypted = user_profile.api_key_encrypted
+        api_secret_encrypted = user_profile.api_secret_encrypted
+
+        # Si están en formato `memoryview`, conviértelos a `bytes`
+        if isinstance(api_key_encrypted, memoryview):
+            api_key_encrypted = api_key_encrypted.tobytes()
+        if isinstance(api_secret_encrypted, memoryview):
+            api_secret_encrypted = api_secret_encrypted.tobytes()
+
+        # Desciframos las claves API
+        api_key = fernet.decrypt(api_key_encrypted).decode('utf-8')
+        api_secret = fernet.decrypt(api_secret_encrypted).decode('utf-8')
         logger.info("Successfully decrypted API keys.")
 
         # Inicializa el cliente de Binance
         client = FuturesClient(api_key, api_secret)
         logger.info("Initialized Binance client.")
 
-        # Continúa con la lógica de obtención de datos de la cuenta...
+        # Continua con la lógica para obtener los datos de la cuenta de Binance...
 
         # Hae käyttäjän Spot-tilin saldo
         account_info = client.get_account()
@@ -217,6 +227,7 @@ def dashboard_view(request):
         'coins': coins,
         'coins_count': coins_count,
     })
+
 
 
 
