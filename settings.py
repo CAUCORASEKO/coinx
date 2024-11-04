@@ -21,6 +21,10 @@ ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
 # Määritellään CSRF-trusted origins, jotta vältytään ongelmilta tuotannossa.
 CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
 
+# BASE_URL for email links
+# BASE_URL määrittää sovelluksen perus-URL-osoitteen, joka käytetään linkkien generoinnissa
+BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
+
 # Sovellusmääritykset
 INSTALLED_APPS = [
     'django.contrib.admin',
