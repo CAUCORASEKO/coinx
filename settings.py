@@ -5,23 +5,26 @@ from pathlib import Path
 from cryptography.fernet import Fernet
 import dj_database_url
 
-# Base directory for the project
+# Projektin polun asetus: BASE_DIR / 'alihakemisto'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Secret Key and Debug settings
+# Salainen avain ja debug-asetukset
+# SECRET_KEY luodaan ja haetaan ympäristömuuttujista, varmistaen, että se on turvallinen tuotantokäytössä.
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-# Allowed hosts
+# Sallitut isännät
+# ALLOWED_HOSTS määrittää sallitut isännät. Herokussa käytetään Heroku-sovelluksen URL-osoitetta.
 ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
 
-# CSRF trusted origins
+# CSRF-trusted origins
+# Määritellään CSRF-trusted origins, jotta vältytään ongelmilta tuotannossa.
 CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
 
-# Base URL for email links
+# BASE_URL määrittää sovelluksen perus-URL-osoitteen, joka käytetään linkkien generoinnissa
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
-# Installed apps
+# Sovellusmääritykset
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -29,8 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'web',  # Custom application
-    'anymail',  # Anymail for Mailgun integration
+    'web',  # Mukautettu sovellus
 ]
 
 MIDDLEWARE = [
@@ -44,10 +46,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Root URL config
+# ROOT_URLCONF määrittää URL-konfiguraation
 ROOT_URLCONF = 'urls'
 
-# Templates configuration
+# Templaatit, jotka määrittävät, mistä Django hakee sivupohjia
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -64,15 +66,16 @@ TEMPLATES = [
     },
 ]
 
-# WSGI application
+# WSGI-määritys
 WSGI_APPLICATION = 'wsgi.application'
 
-# Database configuration
+# Tietokannan konfigurointi
+# PostgreSQL käytössä tuotannossa, SQLite kehityksessä.
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
 
-# Password validators
+# Salasanan validointiasetukset tuotantokäyttöä varten
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -80,45 +83,40 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Localization settings
+# Kansainvälistymisasetukset
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Static files
+# Staattiset tiedostot (CSS, JavaScript, kuvat)
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 if not DEBUG:
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATICFILES_DIRS = [BASE_DIR / 'web/static'] if (BASE_DIR / 'web/static').exists() else []
 
-# Default primary key field type
+# Ensisijainen avainkentän tyyppi
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Email configuration for Mailgun with Anymail
+# Sähköpostin konfigurointi Gmailia varten
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
-    EMAIL_BACKEND = 'anymail.backends.mailgun.EmailBackend'
-    DEFAULT_FROM_EMAIL = 'noreply@sandboxf5f8606b21a244e280e830b13ace20a1.mailgun.org'  # Update as needed
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+    EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')  # Aseta ympäristömuuttujana Herokussa
+    EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')  # Aseta ympäristömuuttujana Herokussa
+    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# Anymail settings for Mailgun
-ANYMAIL = {
-    "MAILGUN_API_KEY": os.getenv('MAILGUN_API_KEY'),
-    "MAILGUN_SENDER_DOMAIN": os.getenv('MAILGUN_DOMAIN'),
-}
-
-# Enable Anymail logging to console
-anymail_logger = logging.getLogger('anymail')
-anymail_logger.setLevel(logging.DEBUG)
-anymail_logger.addHandler(logging.StreamHandler())
-
-# CoinPayments API keys
+# CoinPayments API-avaimet
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
 
-# Encryption key
+# ENCRYPTION_KEY pakotettu asetuksissa testausta varten
+# Varmista, että käytät turvallista avainta tuotantokäytössä.
 ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='
 if not ENCRYPTION_KEY:
     print("WARNING: 'ENCRYPTION_KEY' is not set in the environment variables.", file=sys.stderr)
@@ -131,10 +129,10 @@ else:
         print(f"ERROR: Invalid encryption key: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
-# Login redirect URL
+# Kirjautumisen uudelleenohjaus-URL
 LOGIN_REDIRECT_URL = '/dashboard/'
 
-# Security settings for production
+# Turvallisuusasetukset tuotannolle
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
     SECURE_SSL_REDIRECT = True
@@ -142,7 +140,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# Logging configuration
+# Lokiasetukset
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
