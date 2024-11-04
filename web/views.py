@@ -1,6 +1,7 @@
 # views.py
 import logging
 import os
+from django.conf import settings
 from web.models import Payment
 from web.coinpayments_api import CoinPaymentsAPI
 from django.shortcuts import render
@@ -102,13 +103,23 @@ def register_view(request):
 def send_confirmation_email(user):
     user_profile = UserProfile.objects.get(user=user)
     token = user_profile.email_confirmation_token
-    confirmation_url = reverse('confirm_email', args=[token])
+    confirmation_path = reverse('confirm_email', args=[token])
 
-    # Muuta URL ympäristön mukaan
-    if settings.DEBUG:
-        full_confirmation_url = f'http://localhost:8000{confirmation_url}'
-    else:
-        full_confirmation_url = f'https://coinx-production.up.railway.app{confirmation_url}'
+    # Usa siempre settings.BASE_URL para la URL completa
+    full_confirmation_url = f"{settings.BASE_URL}{confirmation_path}"
+
+    try:
+        send_mail(
+            'Confirm your registration',
+            f'Click the link to confirm your email: {full_confirmation_url}',
+            settings.EMAIL_HOST_USER,
+            [user.email],
+            fail_silently=False,
+        )
+    except Exception as e:
+        logger.error(f"Error sending confirmation email: {e}")
+
+
 
     # Lähetä sähköposti
     try:
