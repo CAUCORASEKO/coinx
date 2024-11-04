@@ -13,7 +13,10 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 # Sallitut isännät
-ALLOWED_HOSTS = ['*'] if DEBUG else ['coinx-production.up.railway.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
+
+CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
+
 
 # Sovellusmääritykset
 INSTALLED_APPS = [
@@ -150,7 +153,8 @@ LOGIN_REDIRECT_URL = '/dashboard/'
 
 # CSRF-luotetut lähteet
 if not DEBUG:
-    CSRF_TRUSTED_ORIGINS = ['https://coinx-production.up.railway.app']
+    CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
+
 
 # Tuotannon turvallisuusasetukset
 if not DEBUG:
