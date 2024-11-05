@@ -83,6 +83,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATICFILES_DIRS = [BASE_DIR / 'web/static']
 
 
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Sähköpostin asetukset Gmailille
