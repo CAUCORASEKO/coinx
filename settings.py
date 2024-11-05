@@ -90,11 +90,23 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattiset tiedostot (CSS, JavaScript, kuvat)
+# URL staattisille tiedostoille
+# STATIC_URL määrittää, millä URL-osoitteella staattiset tiedostot ovat saatavilla sovelluksessa.
 STATIC_URL = '/static/'
+
+# Staattisten tiedostojen tallennussijainti tuotantoympäristössä
+# STATIC_ROOT kertoo, mihin kansioon collectstatic-komento tallentaa kaikki staattiset tiedostot tuotantoa varten.
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-if not DEBUG:
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-STATICFILES_DIRS = [BASE_DIR / 'web/static'] if (BASE_DIR / 'web/static').exists() else []
+
+# Staattisten tiedostojen säilytys Whitenoisen avulla
+# STATICFILES_STORAGE asettaa Whitenoisen käyttöön tuotantoympäristössä staattisten tiedostojen käsittelemiseksi tehokkaasti.
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Kehitysympäristön staattisten tiedostojen lisäkansiot
+# STATICFILES_DIRS sisältää ne kansiot, joissa staattiset tiedostot sijaitsevat kehitysympäristössä.
+# Tässä tapauksessa se osoittaa web/static-kansioon, jossa CSS, kuvat ja muut tiedostot sijaitsevat.
+STATICFILES_DIRS = [BASE_DIR / 'web/static']
+
 
 # Ensisijainen avainkentän tyyppi
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
