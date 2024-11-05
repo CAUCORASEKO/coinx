@@ -73,6 +73,7 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
+BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_URL = '/static/'  # Päivitetty oikeaan URL-muotoon Herokua varten
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
