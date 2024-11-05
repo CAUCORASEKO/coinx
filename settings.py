@@ -4,10 +4,10 @@ from pathlib import Path
 from cryptography.fernet import Fernet
 import dj_database_url
 
-# BASE_DIR apunta a la raíz del proyecto.
+# BASE_DIR osoittaa projektin juureen.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Configuración general
+# Yleiset asetukset
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
@@ -21,7 +21,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'web',  # Aplicación personalizada
+    'web',  # Mukautettu sovellus
 ]
 
 MIDDLEWARE = [
@@ -55,7 +55,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'wsgi.application'
 
-# Configuración de la base de datos
+# Tietokanta-asetukset
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
@@ -72,19 +72,19 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Configuración de archivos estáticos
-STATIC_URL = '/Users/mestizo/Desktop/inversor-main/web/static/web'
+# Staattisten tiedostojen asetukset
+STATIC_URL = '/static/'  # Päivitetty oikeaan URL-muotoon Herokua varten
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Configuración de almacenamiento de Whitenoise para producción
+# Whitenoisen staattisen tiedoston tallennustila
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Ruta correcta para los archivos estáticos en desarrollo
+# Kehityksen aikana käytettävät staattiset tiedostot
 STATICFILES_DIRS = ['web/static']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Configuración de correo electrónico para Gmail
+# Sähköpostin asetukset Gmailille
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
@@ -96,25 +96,25 @@ else:
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'kzxh kpym soty quxe')
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# Configuración de la API de CoinPayments
+# CoinPayments API-asetukset
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
 
-# Configuración de clave de cifrado
+# Salausavain-asetukset
 ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='
 if not ENCRYPTION_KEY:
-    print("WARNING: 'ENCRYPTION_KEY' is not set in the environment variables.", file=sys.stderr)
+    print("WARNING: 'ENCRYPTION_KEY' ei ole asetettu ympäristömuuttujissa.", file=sys.stderr)
 else:
     try:
         Fernet(ENCRYPTION_KEY)
-        print("ENCRYPTION_KEY loaded correctly and is valid.", file=sys.stderr)
+        print("ENCRYPTION_KEY ladattu oikein ja on kelvollinen.", file=sys.stderr)
     except Exception as e:
-        print(f"ERROR: Invalid encryption key: {e}", file=sys.stderr)
+        print(f"ERROR: Salausavain ei kelpaa: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
 LOGIN_REDIRECT_URL = '/dashboard/'
 
-# Configuración de seguridad para producción
+# Turvallisuusasetukset tuotantoon
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
     SECURE_SSL_REDIRECT = True
