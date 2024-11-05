@@ -104,9 +104,8 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Kehitysympäristön staattisten tiedostojen lisäkansiot
 # STATICFILES_DIRS sisältää ne kansiot, joissa staattiset tiedostot sijaitsevat kehitysympäristössä.
-# Tässä tapauksessa se osoittaa web/static-kansioon, jossa CSS, kuvat ja muut tiedostot sijaitsevat.
-STATICFILES_DIRS = [BASE_DIR / 'web/static']
-
+# Tässä tapauksessa se osoittaa web/static/web-kansioon, jossa CSS, kuvat ja muut tiedostot sijaitsevat.
+STATICFILES_DIRS = [BASE_DIR / 'web' / 'static' / 'web']
 
 # Ensisijainen avainkentän tyyppi
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
