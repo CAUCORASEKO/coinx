@@ -80,7 +80,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Kehityksen aikana käytettävät staattiset tiedostot
-STATICFILES_DIRS = ['web/static']
+STATICFILES_DIRS = ['web/static/web/images']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
