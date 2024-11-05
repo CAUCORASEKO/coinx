@@ -72,16 +72,28 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Staattisten tiedostojen asetukset
+# Asegúrate de que BASE_DIR esté correctamente configurado para incluir la carpeta del proyecto
 BASE_DIR = Path(__file__).resolve().parent.parent
-STATIC_URL = '/static/'  # Päivitetty oikeaan URL-muotoon Herokua varten
+PROJECT_ROOT = BASE_DIR / "inversor-main"  # Actualiza esto para reflejar la ruta completa
+
+# URL de archivos estáticos
+STATIC_URL = '/static/'
+
+# Carpeta en la que se almacenan los archivos estáticos para producción
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Whitenoisen staattisen tiedoston tallennustila
+# Uso de Whitenoise para servir archivos estáticos en producción
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Kehityksen aikana käytettävät staattiset tiedostot
-STATICFILES_DIRS = [BASE_DIR / 'web/static']
+# Directorio de archivos estáticos para desarrollo (ajusta la ruta según sea necesario)
+STATICFILES_DIRS = [PROJECT_ROOT / 'web' / 'static']
+
+print("BASE_DIR:", BASE_DIR)
+print("PROJECT_ROOT:", PROJECT_ROOT)
+
+
+
+
 
 
 
