@@ -83,19 +83,28 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
+
+
+# BASE_DIR osoittaa projektin juureen
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Staattisten tiedostojen URL-polku
+STATIC_URL = '/static/'  # URL, josta staattiset tiedostot palvellaan
+
+# Kansiosta, johon Heroku kerää staattiset tiedostot tuotannossa
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # collectstatic-komento kokoaa tiedostot tänne tuotannossa
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Staattiset tiedostot kehityksessä
-STATICFILES_DIRS = [BASE_DIR / 'static']  # Kehityksessä käytettävät staattiset tiedostot
+# Kehityksen aikana käytettävät staattiset tiedostot
+STATICFILES_DIRS = [BASE_DIR / 'web']  # Kansiot, joissa etsitään staattisia tiedostoja kehityksessä
 
 # Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
 print("BASE_DIR:", BASE_DIR)
-print("PROJECT_ROOT:", PROJECT_ROOT)
+print("PROJECT_ROOT:", BASE_DIR / 'inversor-main')  # Tarkista, että tämä on oikein määritelty ympäristössäsi
+
+
 
 
 # Tietokannan oletuskenttä
