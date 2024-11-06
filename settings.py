@@ -95,14 +95,9 @@ STATICFILES_DIRS = [
     BASE_DIR / 'web' / 'static',  # Kehityksessä haetaan tiedostot tästä kansiosta
 ]
 
-# DEBUG-asetukset eri ympäristöissä
-# DEBUG=True -> Kehitysympäristö, DEBUG=False -> Tuotantoympäristö
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
-
 # Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
-
 
 # Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
