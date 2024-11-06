@@ -84,18 +84,22 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'  # URL común para servir archivos estáticos en ambos entornos
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Carpeta donde collectstatic recopilará los archivos para producción
+STATIC_URL = '/static/'  # URL-polku, josta staattiset tiedostot palvellaan molemmissa ympäristöissä (kehitys ja tuotanto)
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Kansiot, johon collectstatic kokoaa tiedostot tuotantoa varten
 
-# WhiteNoise para servir archivos estáticos en producción
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # WhiteNoise optimoi staattiset tiedostot tuotannossa
 
-# Directorios de archivos estáticos para desarrollo
+# Kehityksen aikana käytettävät staattiset tiedostot
 STATICFILES_DIRS = [
-    BASE_DIR / 'web' / 'static',  # Aquí busca archivos estáticos en desarrollo
+    BASE_DIR / 'web' / 'static',  # Kehityksessä haetaan tiedostot tästä kansiosta
 ]
 
-# Impresión de directorios para depuración
+# DEBUG-asetukset eri ympäristöissä
+# DEBUG=True -> Kehitysympäristö, DEBUG=False -> Tuotantoympäristö
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
+
+# Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
