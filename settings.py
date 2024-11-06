@@ -84,14 +84,14 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku
+STATIC_URL = 'web/static/'  # Staattisten tiedostojen URL-polku
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Staattiset tiedostot kehityksessä
-STATICFILES_DIRS = [BASE_DIR / 'static']  # Kehityksessä käytettävät staattiset tiedostot
+STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Kehityksessä käytettävät staattiset tiedostot
 
 # Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
 print("BASE_DIR:", BASE_DIR)
