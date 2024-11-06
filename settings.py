@@ -84,7 +84,7 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku (URL para servir archivos estáticos)
+STATIC_URL = '/staticfiles/'  # Staattisten tiedostojen URL-polku (URL para servir archivos estáticos)
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tuotantoympäristön tiedostojen sijainti (Carpeta donde collectstatic reunirá los archivos estáticos para producción)
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
