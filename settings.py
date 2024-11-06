@@ -96,6 +96,7 @@ STATICFILES_DIRS = [PROJECT_ROOT / 'web' / 'static']
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
+
 # Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
