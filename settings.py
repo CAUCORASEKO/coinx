@@ -85,7 +85,7 @@ USE_TZ = True
 
 # Staattisten tiedostojen asetukset
 STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku
-STATIC_ROOT = PROJECT_ROOT / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
@@ -165,3 +165,4 @@ LOGGING = {
         },
     },
 }
+
