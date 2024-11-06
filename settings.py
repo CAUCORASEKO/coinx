@@ -84,21 +84,22 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
+STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku (URL para servir archivos estáticos)
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tuotantoympäristön tiedostojen sijainti (Carpeta donde collectstatic reunirá los archivos estáticos para producción)
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Para manejar los archivos estáticos en producción con WhiteNoise
 
 # Kehityksen aikana käytettävät staattiset tiedostot
 # Tässä kansiossa Django etsii staattisia tiedostoja kehitysympäristössä
 STATICFILES_DIRS = [
-    BASE_DIR / 'web' / 'static',  # Osoitetaan "web/static" hakemistoon
+    BASE_DIR / 'web' / 'static',  # Osoitetaan "web/static" hakemistoon (Directorio de estáticos para desarrollo)
 ]
 
 # Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
+
 
 # Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
