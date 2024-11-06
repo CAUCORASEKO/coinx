@@ -7,7 +7,7 @@ import dj_database_url
 # BASE_DIR osoittaa projektin juureen.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Projektin juurihakemisto, jossa projektin kaikki osat sijaitsevat
+# Projektin juurihakemisto
 PROJECT_ROOT = BASE_DIR / "inversor-main"
 
 # Yleiset asetukset
@@ -15,6 +15,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
 CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
+
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
 # Sovellukset
@@ -31,7 +32,7 @@ INSTALLED_APPS = [
 # Middleware-kerrokset
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -83,24 +84,23 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/static/'
-STATIC_ROOT = PROJECT_ROOT / 'staticfiles'  # Tuotannon staattisten tiedostojen sijainti
+STATIC_URL = '/static/'  # Staattisten tiedostojen URL-polku
+STATIC_ROOT = PROJECT_ROOT / 'staticfiles'  # Tiedostot kootaan tähän kansioon tuotantoympäristössä
 
-# Whitenoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
+# WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Kehityksen aikana käytettävät staattiset tiedostot
-STATICFILES_DIRS = [PROJECT_ROOT / 'web' / 'static']
+# Staattiset tiedostot kehityksessä
+STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Kehityksessä käytettävät staattiset tiedostot
 
 # Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
-
 # Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Sähköpostin asetukset Gmailille
+# Sähköpostin asetukset
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
