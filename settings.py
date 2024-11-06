@@ -7,6 +7,9 @@ import dj_database_url
 # BASE_DIR osoittaa projektin juureen.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Projektin juurihakemisto, jossa projektin kaikki osat sijaitsevat
+PROJECT_ROOT = BASE_DIR / "inversor-main"
+
 # Yleiset asetukset
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
@@ -14,6 +17,7 @@ ALLOWED_HOSTS = ['coinx-227b6bad0b17.herokuapp.com', 'localhost', '127.0.0.1']
 CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
+# Sovellukset
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -24,6 +28,7 @@ INSTALLED_APPS = [
     'web',  # Mukautettu sovellus
 ]
 
+# Middleware-kerrokset
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -35,8 +40,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# URL-kokoonpano
 ROOT_URLCONF = 'urls'
 
+# Templatet
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -53,6 +60,7 @@ TEMPLATES = [
     },
 ]
 
+# WSGI-sovellus
 WSGI_APPLICATION = 'wsgi.application'
 
 # Tietokanta-asetukset
@@ -60,6 +68,7 @@ DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
 
+# Salasanan vahvistimet
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -67,36 +76,27 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
+# Kansainvälistymisasetukset
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Asegúrate de que BASE_DIR esté correctamente configurado para incluir la carpeta del proyecto
-BASE_DIR = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = BASE_DIR / "inversor-main"  # Actualiza esto para reflejar la ruta completa
-
-# URL de archivos estáticos
+# Staattisten tiedostojen asetukset
 STATIC_URL = '/static/'
+STATIC_ROOT = PROJECT_ROOT / 'staticfiles'  # Tuotannon staattisten tiedostojen sijainti
 
-# Carpeta en la que se almacenan los archivos estáticos para producción
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-# Uso de Whitenoise para servir archivos estáticos en producción
+# Whitenoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Directorio de archivos estáticos para desarrollo (ajusta la ruta según sea necesario)
+# Kehityksen aikana käytettävät staattiset tiedostot
 STATICFILES_DIRS = [PROJECT_ROOT / 'web' / 'static']
 
+# Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
-
-
-
-
-
-
+# Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Sähköpostin asetukset Gmailille
@@ -127,6 +127,7 @@ else:
         print(f"ERROR: Salausavain ei kelpaa: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
+# Uudelleenohjaus sisäänkirjautumisen jälkeen
 LOGIN_REDIRECT_URL = '/dashboard/'
 
 # Turvallisuusasetukset tuotantoon
@@ -137,6 +138,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
+# Lokitustiedot
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
