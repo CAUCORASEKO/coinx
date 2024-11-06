@@ -84,19 +84,18 @@ USE_I18N = True
 USE_TZ = True
 
 # Staattisten tiedostojen asetukset
-STATIC_URL = '/staticfiles/'  # Staattisten tiedostojen URL-polku (URL para servir archivos estáticos)
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tuotantoympäristön tiedostojen sijainti (Carpeta donde collectstatic reunirá los archivos estáticos para producción)
+STATIC_URL = '/static/'  # URL común para servir archivos estáticos en ambos entornos
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Carpeta donde collectstatic recopilará los archivos para producción
 
-# WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Para manejar los archivos estáticos en producción con WhiteNoise
+# WhiteNoise para servir archivos estáticos en producción
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Kehityksen aikana käytettävät staattiset tiedostot
-# Tässä kansiossa Django etsii staattisia tiedostoja kehitysympäristössä
+# Directorios de archivos estáticos para desarrollo
 STATICFILES_DIRS = [
-    BASE_DIR / 'web' / 'static',  # Osoitetaan "web/static" hakemistoon (Directorio de estáticos para desarrollo)
+    BASE_DIR / 'web' / 'static',  # Aquí busca archivos estáticos en desarrollo
 ]
 
-# Tarkistus, että BASE_DIR ja PROJECT_ROOT ovat oikein määritetyt
+# Impresión de directorios para depuración
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
