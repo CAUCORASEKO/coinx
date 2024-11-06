@@ -5,15 +5,15 @@
     <!-- CSS-tiedoston lataaminen Font Awesome -ikoneille -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Favicon-kuvake verkkosivulle -->
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <!-- Päätyylitiedoston lataaminen -->
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
 </head>
 <body>
-    {% include 'header.html' %} <!-- Header-osan sisällyttäminen -->
+    {% include 'web/header.html' %} <!-- Header-osan sisällyttäminen -->
 
     <main class="login-container">
         <h2>Login</h2>
@@ -28,6 +28,6 @@
         <p><a href="{% url 'username_recovery' %}" class="forgot-link">Forgot your username?</a></p> <!-- Linkki käyttäjänimen palauttamiseen -->
     </main>
 
-    {% include 'footer.html' %} <!-- Footer-osan sisällyttäminen -->
+    {% include 'web/footer.html' %} <!-- Footer-osan sisällyttäminen -->
 </body>
 </html>

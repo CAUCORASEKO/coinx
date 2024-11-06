@@ -1,9 +1,10 @@
+<!-- user_dashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}"> <!-- Päätyylitiedoston lataaminen -->
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> <!-- Favicon kuvake -->
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Dashboard</title> <!-- Sivun otsikko -->
@@ -28,7 +29,6 @@
     <canvas id="investmentChart"></canvas> <!-- Chart.js-kangas kaaviota varten -->
 
     <script>
-        // Luo Chart.js-kaavio
         var ctx = document.getElementById('investmentChart').getContext('2d');
         var investmentChart = new Chart(ctx, {
             type: 'line', // Viivakaavio sijoitusten tuoton näyttämiseksi

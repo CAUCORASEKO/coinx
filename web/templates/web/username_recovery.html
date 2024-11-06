@@ -1,15 +1,17 @@
+<!-- username_recovery.html -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}"> <!-- Päätyylitiedoston lataaminen -->
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> <!-- Favicon asettaminen -->
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon"> <!-- Favicon asettaminen -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Username Recovery</title> <!-- Sivun otsikko - Käyttäjänimen palautus -->
 </head>
 <body>
-    {% include 'header.html' %} <!-- Sisällytä yläosa -->
+    {% include 'web/header.html' %} <!-- Sisällytä yläosa -->
 
     <main class="login-container"> <!-- Lomakkeen kontaineri -->
         <h2>Recover Your Username</h2> <!-- Otsikko käyttäjänimen palautukselle -->
@@ -21,6 +23,6 @@
         </form>
     </main>
 
-    {% include 'footer.html' %} <!-- Sisällytä alaosa -->
+    {% include 'web/footer.html' %} <!-- Sisällytä alaosa -->
 </body>
 </html>
