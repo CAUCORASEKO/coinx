@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Raíz del proyecto
 PROJECT_ROOT = BASE_DIR / "inversor-main"
 
-# Asetukset generales
+# Yleiset asetukset
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'coinx-227b6bad0b17.herokuapp.com,localhost,127.0.0.1').split(',')
@@ -18,7 +18,7 @@ CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
 
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
-# Aplicaciones instaladas
+# Sovellukset
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,13 +26,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'web',  # Aplicación personalizada
+    'web',  # Mukautettu sovellus
 ]
 
-# Middleware
+# Middleware-kerrokset
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise para servir archivos estáticos en producción
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -41,10 +41,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Configuración de URL
+# URL-kokoonpano
 ROOT_URLCONF = 'urls'
 
-# Configuración de templates
+# Templatet
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -61,15 +61,15 @@ TEMPLATES = [
     },
 ]
 
-# Aplicación WSGI
+# WSGI-sovellus
 WSGI_APPLICATION = 'wsgi.application'
 
-# Configuración de base de datos
+# Tietokanta-asetukset
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
 
-# Validadores de contraseñas
+# Salasanan vahvistimet
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -77,32 +77,40 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Configuración de internacionalización
+# Kansainvälistymisasetukset
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Configuración de archivos estáticos
-STATIC_URL = '/static/'  # Ruta URL de los archivos estáticos en el servidor
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Carpeta donde se almacenarán los archivos estáticos recolectados para producción
+# Staattisten tiedostojen asetukset
+if DEBUG:
+    # Kehityksessä
+    STATIC_URL = '/static/'
+    STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Kehityksessä haetaan tiedostot tästä kansiosta
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tämä hakemisto on käytössä tuotannossa (Heroku)
 
-# Usamos WhiteNoise para servir los archivos estáticos en producción
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+else:
+    # Tuotannossa (Heroku)
+    STATIC_URL = '/static/'
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Täällä Heroku kerää staattiset tiedostot
 
-# Directorios de archivos estáticos en desarrollo
-STATICFILES_DIRS = [
-    BASE_DIR / "web/static",  # Ruta de los archivos estáticos en desarrollo
+# WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimoi staattiset tiedostot tuotannossa
+    # muut middlewarerit...
 ]
 
-# Depuración: Imprimir BASE_DIR y PROJECT_ROOT
+# Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
-# Campo por defecto para los modelos
+# Tietokannan oletuskenttä
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Configuración de correo electrónico
+# Sähköpostin asetukset
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
@@ -114,26 +122,26 @@ else:
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'kzxh kpym soty quxe')
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# Configuración API CoinPayments
+# CoinPayments API-asetukset
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
 
-# Configuración de la clave de cifrado
+# Salausavain-asetukset
 ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='
 if not ENCRYPTION_KEY:
-    print("WARNING: 'ENCRYPTION_KEY' no está configurado en las variables de entorno.", file=sys.stderr)
+    print("WARNING: 'ENCRYPTION_KEY' ei ole asetettu ympäristömuuttujissa.", file=sys.stderr)
 else:
     try:
         Fernet(ENCRYPTION_KEY)
-        print("ENCRYPTION_KEY cargado correctamente y es válido.", file=sys.stderr)
+        print("ENCRYPTION_KEY ladattu oikein ja on kelvollinen.", file=sys.stderr)
     except Exception as e:
-        print(f"ERROR: La clave de cifrado no es válida: {e}", file=sys.stderr)
+        print(f"ERROR: Salausavain ei kelpaa: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
-# Redirección después de iniciar sesión
+# Uudelleenohjaus sisäänkirjautumisen jälkeen
 LOGIN_REDIRECT_URL = '/dashboard/'
 
-# Configuración de seguridad para producción
+# Turvallisuusasetukset tuotantoon
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
     SECURE_SSL_REDIRECT = True
@@ -141,7 +149,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# Configuración de logs
+# Lokitustiedot
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
