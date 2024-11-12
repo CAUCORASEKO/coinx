@@ -85,7 +85,7 @@ USE_TZ = True
 
 # Staattisten tiedostojen asetukset
 STATIC_URL = '/static/'  # URL-polku, josta staattiset tiedostot palvellaan molemmissa ympäristöissä (kehitys ja tuotanto)
-STATIC_ROOT = BASE_DIR / "staticfiles"  # Kansiot, johon collectstatic kokoaa tiedostot tuotantoa varten
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Kansiot, johon collectstatic kokoaa tiedostot tuotantoa varten
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # WhiteNoise optimoi staattiset tiedostot tuotannossa
