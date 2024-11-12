@@ -3,23 +3,21 @@
 <head>
     {% load static %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="icon" href="{% static 'favicon.ico' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}"> <!-- Favicon lisätty -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email Confirmation</title>
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <title>Email Confirmation</title> <!-- Sivun otsikko -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}"> <!-- Tyylitiedosto lisätty -->
 </head>
 <body>
     {% include 'web/header.html' %} <!-- Sisällytä header-tiedosto -->
 
     <main>
-        <h2>Email Confirmation</h2>
-        <p>We have sent you a confirmation email. Please check your inbox to activate your account.</p> <!-- Ilmoittaa, että vahvistusviesti on lähetetty -->
-
+        <h2>Email Confirmation</h2> <!-- Sähköpostivahvistuksen otsikko -->
+        <p>We have sent you a confirmation email. Please check your inbox to activate your account.</p> 
+        <!-- Ilmoitus käyttäjälle vahvistusviestin lähettämisestä -->
     </main>
 
     {% include 'web/footer.html' %} <!-- Sisällytä footer-tiedosto -->
 </body>
 </html>
-
-

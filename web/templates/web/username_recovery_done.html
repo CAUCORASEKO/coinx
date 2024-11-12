@@ -1,4 +1,4 @@
-<!--- username_recovery_done.html  -->
+<!-- username_recovery_done.html -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,18 +6,18 @@
     {% load static %}
     <link rel="stylesheet" href="{% static 'styles.css' %}">
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
-    <title>Username Recovery Success</title> <!-- Sivun otsikko - Käyttäjänimen palautuksen vahvistus -->
+    <title>Käyttäjänimen palautus onnistui</title> <!-- Sivun otsikko - Käyttäjänimen palautuksen vahvistus -->
 </head>
 <body>
-    {% include 'web/header.html' %} <!-- Sisällytä yläosa -->
+    {% include 'header.html' %} <!-- Sisällytä ylätunniste -->
 
     <main class="form-container"> <!-- Lomakkeen pääkontaineri -->
         <div class="form-box">
-            <h2 class="form-title">Your username has been sent to your email address.</h2> <!-- Vahvistusviesti käyttäjälle -->
-            <a href="{% url 'login' %}" class="button primary">Return to Login</a> <!-- Linkki kirjautumissivulle -->
+            <h2 class="form-title">Käyttäjänimesi on lähetetty sähköpostiosoitteeseesi.</h2> <!-- Vahvistusviesti käyttäjälle -->
+            <a href="{% url 'login' %}" class="button primary">Palaa kirjautumissivulle</a> <!-- Linkki kirjautumissivulle -->
         </div>
     </main>
 
-    {% include 'web/footer.html' %} <!-- Sisällytä alaosa -->
+    {% include 'footer.html' %} <!-- Sisällytä alatunniste -->
 </body>
 </html>

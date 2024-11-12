@@ -8,21 +8,21 @@
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> <!-- Favicon asettaminen -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Username Recovery</title> <!-- Sivun otsikko - Käyttäjänimen palautus -->
+    <title>Käyttäjänimen palautus</title> <!-- Sivun otsikko - Käyttäjänimen palautus -->
 </head>
 <body>
-    {% include 'web/header.html' %} <!-- Sisällytä yläosa -->
+    {% include 'header.html' %} <!-- Sisällytä ylätunniste -->
 
     <main class="login-container"> <!-- Lomakkeen kontaineri -->
-        <h2>Recover Your Username</h2> <!-- Otsikko käyttäjänimen palautukselle -->
+        <h2>Palauta käyttäjänimesi</h2> <!-- Otsikko käyttäjänimen palautukselle -->
         <form method="post" action="{% url 'username_recovery' %}"> <!-- Lomakkeen post-toiminto -->
             {% csrf_token %} <!-- CSRF-suojaus -->
-            <label for="email">Enter your email address:</label> <!-- Käyttäjälle annettava ohje syöttää sähköpostiosoite -->
+            <label for="email">Anna sähköpostiosoitteesi:</label> <!-- Ohje käyttäjälle syöttää sähköpostiosoite -->
             <input type="email" id="email" name="email" required> <!-- Sähköpostikenttä, pakollinen syöttö -->
-            <button type="submit" class="button primary">Send Username</button> <!-- Lähetä-painike -->
+            <button type="submit" class="button primary">Lähetä käyttäjänimi</button> <!-- Lähetä-painike -->
         </form>
     </main>
 
-    {% include 'web/footer.html' %} <!-- Sisällytä alaosa -->
+    {% include 'footer.html' %} <!-- Sisällytä alatunniste -->
 </body>
 </html>

@@ -1,4 +1,3 @@
-<!-- update_api_keys.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,14 +9,20 @@
     <title>Update API Keys</title> <!-- Sivun otsikko -->
 </head>
 <body>
-    <h2>Update your Binance API keys</h2> <!-- Otsikko API-avainten päivittämistä varten -->
+    {% include 'header.html' %} <!-- Sisällytä header -->
 
-    <form method="post"> <!-- Lomake API-avainten päivittämistä varten -->
-        {% csrf_token %} <!-- CSRF-suojaus lomakkeelle -->
-        {{ form.as_p }} <!-- Lomakekenttien renderointi -->
-        <button type="submit">Update</button> <!-- Päivityspainike -->
-    </form>
+    <main>
+        <div class="update-api-keys-container"> <!-- Kontti API-avainten päivityslomakkeelle -->
+            <h2>Update your Binance API keys</h2> <!-- Otsikko API-avainten päivittämistä varten -->
+
+            <form method="post"> <!-- Lomake API-avainten päivittämistä varten -->
+                {% csrf_token %} <!-- CSRF-suojaus lomakkeelle -->
+                {{ form.as_p }} <!-- Lomakekenttien renderointi -->
+                <button type="submit">Update</button> <!-- Päivityspainike -->
+            </form>
+        </div>
+    </main>
+
+    {% include 'footer.html' %} <!-- Sisällytä footer -->
 </body>
 </html>
-
-

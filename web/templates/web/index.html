@@ -4,25 +4,23 @@
     {% load static %}
     <link rel="stylesheet" href="{% static 'styles.css' %}">
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">  <!-- Favicon lisätty -->
-    <title>Inversor</title>
+    <title>Inversor</title> <!-- Sivun otsikko -->
 </head>
 <body>
-    {% include 'web/header.html' %}
+    {% include 'header.html' %} <!-- Sisällytä ylätunniste -->
 
-    <main class="main-container">
-        <div class="text-content">
-            <h1>Investment monitoring and control platform</h1>
-            <p>Cutting-edge trading automation for novices and pros. Thousands of strategies. User-friendly bots. 24/7 Support.</p>
-            <a href="{% url 'register' %}" class="button primary large">Start Trial</a>
-            <p>14 days free trial. No credit card required.</p>
+    <main class="main-container"> <!-- Pääsisältö -->
+        <div class="text-content"> <!-- Tekstisisältö -->
+            <h1>Investointien seuranta- ja hallintaalusta</h1> <!-- Pääotsikko -->
+            <p>Edistyksellinen kaupankäynnin automaatio aloittelijoille ja ammattilaisille. Tuhansia strategioita. Helppokäyttöisiä botteja. 24/7 tuki.</p> <!-- Kuvaus alustasta -->
+            <a href="{% url 'register' %}" class="button primary large">Aloita kokeilu</a> <!-- Painike rekisteröintisivulle -->
+            <p>14 päivän ilmainen kokeilu. Ei luottokorttia vaadita.</p> <!-- Tieto ilmaisesta kokeilusta -->
         </div>
-        <div class="image-container">
-            <img src="{% static 'web/images/front.png' %}" alt="Trading Dashboard"> <!-- Kuvan alt-teksti selittää mitä kuva edustaa -->
-
+        <div class="image-container"> <!-- Kuvan säiliö -->
+            <img src="{% static 'web/images/front.png' %}" alt="Kaupankäynnin hallintapaneeli"> <!-- Kuvan alt-teksti selittää mitä kuva edustaa -->
         </div>
     </main>
 
-    {% include 'web/footer.html' %}
+    {% include 'footer.html' %} <!-- Sisällytä alatunniste -->
 </body>
 </html>
-
