@@ -92,7 +92,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage' 
 
 # Kehityksen aikana käytettävät staattiset tiedostot
 STATICFILES_DIRS = [
-    BASE_DIR / 'web' / 'static',  # Kehityksessä haetaan tiedostot tästä kansiosta
+    BASE_DIR / 'web/static',  # Kehityksessä haetaan tiedostot tästä kansiosta
 ]
 
 # Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
