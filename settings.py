@@ -94,7 +94,8 @@ else:
     # En producción (Heroku)
     STATIC_URL = '/static/'
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-    STATIC_ROOT = '/tmp/staticfiles'  # Usamos /tmp para Heroku, que es un espacio de solo lectura
+    STATIC_ROOT = '/tmp/staticfiles'  # Usamos /tmp para los archivos estáticos en Heroku
+
 
 
 
