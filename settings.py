@@ -100,6 +100,7 @@ else:
 
 
 
+
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
