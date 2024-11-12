@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Header</title> <!-- Sivun otsikko -->
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> <!-- Favicon kuvake -->
-    <link rel="stylesheet" href="{% static 'styles.css' %}"> <!-- Tyylitiedosto -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Font Awesome kuvakkeet -->
+    <title>Header</title>
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <header>
@@ -15,19 +15,19 @@
             <div class="container">
                 <!-- Logosektio: Näyttää yrityksen logon -->
                 <div class="logo-container">
-                    <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo-img"> <!-- Logokuva -->
+                    <img src="{% static 'web/images/logo.png' %}" alt="Logo" class="logo-img">
                 </div>
                 <div class="nav-buttons">
                     {% if user.is_authenticated %}
                         <!-- Jos käyttäjä on kirjautunut sisään, näytetään kirjautumispainike -->
-                        <form method="post" action="{% url 'logout' %}"> <!-- Lomake uloskirjautumista varten -->
+                        <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
-                            <button type="submit" class="button small">Logout</button> <!-- Uloskirjautumispainike -->
+                            <button type="submit" class="button small">Logout</button>
                         </form>
                     {% else %}
                         <!-- Jos käyttäjä ei ole kirjautunut sisään, näytetään kirjautumis- ja rekisteröitymispainikkeet -->
-                        <a href="{% url 'login' %}" class="button small">Login</a> <!-- Kirjautumispainike -->
-                        <a href="{% url 'register' %}" class="button primary">Start Trial</a> <!-- Rekisteröitymispainike -->
+                        <a href="{% url 'login' %}" class="button small">Login</a>
+                        <a href="{% url 'register' %}" class="button primary">Start Trial</a>
                     {% endif %}
                 </div>
             </div>

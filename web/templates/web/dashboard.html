@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> <!-- Favicon lisätty -->
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Lataa Chart.js -->
-    <title>Dashboard</title> <!-- Sivun otsikko -->
+    <title>Dashboard</title>
 </head>
 <body>
     {% include 'web/header.html' %} <!-- Sisällytä header-tiedosto -->
@@ -18,7 +18,7 @@
         <div class="dashboard-grid">
             <!-- Tilin jakautuminen -widget -->
             <div class="widget balance-widget">
-                <h3>Account Allocation</h3> <!-- Otsikko -->
+                <h3>Account Allocation</h3>
                 <div id="balance-chart">
                     <canvas id="accountChart"></canvas> <!-- Donitsikaavio -->
                 </div>
@@ -26,21 +26,21 @@
 
             <!-- Portfolion muutos -widget -->
             <div class="widget portfolio-widget">
-                <h3>Portfolio Change</h3> <!-- Portfolion muutos -->
-                <p>${{ portfolio_change }} ({{ portfolio_change_percentage }}%)</p> <!-- Muutoksen tiedot -->
+                <h3>Portfolio Change</h3>
+                <p>${{ portfolio_change }} ({{ portfolio_change_percentage }}%)</p>
             </div>
 
             <!-- Maksujärjestelmän käyttö -->
             <div class="widget payment-widget">
-                <h3>Access Subscription Payment</h3> <!-- Maksu-widgetin otsikko -->
-                <p>If you want to access the private Telegram channel, please select a plan and proceed with the payment.</p> <!-- Ohjeet maksulle -->
-                <a href="{% url 'payment_subscription' %}" class="payment-link">Go to Payment Page</a> <!-- Linkki maksusivulle -->
+                <h3>Access Subscription Payment</h3>
+                <p>If you want to access the private Telegram channel, please select a plan and proceed with the payment.</p>
+                <a href="{% url 'payment_subscription' %}" class="payment-link">Go to Payment Page</a> <!-- Korjattu URL -->
             </div>
         </div>
 
         <!-- Kolikkotaulukko -->
         <div class="widget coin-widget">
-            <h3>Coins ({{ coins_count }})</h3> <!-- Kolikko-widgetin otsikko -->
+            <h3>Coins ({{ coins_count }})</h3>
             <table class="coin-table">
                 <thead>
                     <tr>
@@ -56,13 +56,13 @@
                 <tbody>
                     {% for coin in coins %}
                     <tr>
-                        <td>{{ coin.name }}</td> <!-- Kolikon nimi -->
-                        <td>{{ coin.accounts }}</td> <!-- Tilien määrä -->
-                        <td>{{ coin.total }}</td> <!-- Kolikon kokonaisarvo -->
-                        <td>{{ coin.available }}</td> <!-- Saatavilla oleva määrä -->
-                        <td>{{ coin.quantity }}</td> <!-- Kolikon määrä -->
-                        <td>{{ coin.price }}</td> <!-- Kolikon hinta -->
-                        <td>{{ coin.price_24h }}</td> <!-- Kolikon hinta viimeisen 24h aikana -->
+                        <td>{{ coin.name }}</td>
+                        <td>{{ coin.accounts }}</td>
+                        <td>{{ coin.total }}</td>
+                        <td>{{ coin.available }}</td>
+                        <td>{{ coin.quantity }}</td>
+                        <td>{{ coin.price }}</td>
+                        <td>{{ coin.price_24h }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -72,7 +72,7 @@
         <!-- Kirjautumis ulos -painike -->
         <form method="post" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
-            <button type="submit" class="logout-button">Logout</button> <!-- Uloskirjautumispainike -->
+            <button type="submit" class="logout-button">Logout</button>
         </form>
     </div>
 
@@ -97,10 +97,8 @@
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'bottom' },
-                title: { display: true, text: 'Account Allocation' }  <!-- Kaavion otsikko -->
-            }
+            legend: { position: 'bottom' },
+            title: { display: true, text: 'Account Allocation' }  <!-- Kaavion otsikko -->
         }
     });
 </script>

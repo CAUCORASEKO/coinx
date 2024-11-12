@@ -1,28 +1,23 @@
+<!-- update_api_keys.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
-    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update API Keys</title> <!-- Sivun otsikko -->
 </head>
 <body>
-    {% include 'header.html' %} <!-- Sisällytä header -->
+    <h2>Update your Binance API keys</h2> <!-- Otsikko API-avainten päivittämistä varten -->
 
-    <main>
-        <div class="update-api-keys-container"> <!-- Kontti API-avainten päivityslomakkeelle -->
-            <h2>Update your Binance API keys</h2> <!-- Otsikko API-avainten päivittämistä varten -->
-
-            <form method="post"> <!-- Lomake API-avainten päivittämistä varten -->
-                {% csrf_token %} <!-- CSRF-suojaus lomakkeelle -->
-                {{ form.as_p }} <!-- Lomakekenttien renderointi -->
-                <button type="submit">Update</button> <!-- Päivityspainike -->
-            </form>
-        </div>
-    </main>
-
-    {% include 'footer.html' %} <!-- Sisällytä footer -->
+    <form method="post"> <!-- Lomake API-avainten päivittämistä varten -->
+        {% csrf_token %} <!-- CSRF-suojaus lomakkeelle -->
+        {{ form.as_p }} <!-- Lomakekenttien renderointi -->
+        <button type="submit">Update</button> <!-- Päivityspainike -->
+    </form>
 </body>
 </html>
+
+
