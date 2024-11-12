@@ -85,16 +85,18 @@ USE_TZ = True
 
 # Staattisten tiedostojen asetukset
 if DEBUG:
-    # Kehityksessä
+    # En desarrollo (localhost)
     STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Kehityksessä haetaan tiedostot tästä kansiosta
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tämä hakemisto on käytössä tuotannossa (Heroku)
+    STATICFILES_DIRS = [BASE_DIR / 'web/static']
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Para desarrollo
 
 else:
-    # Tuotannossa (Heroku)
+    # En producción (Heroku)
     STATIC_URL = '/static/'
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Täällä Heroku kerää staattiset tiedostot
+    STATIC_ROOT = '/tmp/staticfiles'  # Usamos /tmp para Heroku, que es un espacio de solo lectura
+
+
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
 MIDDLEWARE = [
