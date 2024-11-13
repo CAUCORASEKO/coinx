@@ -91,7 +91,7 @@ if DEBUG:
 else:
     STATIC_URL = '/static/'
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Para optimización de archivos estáticos en producción
-    STATIC_ROOT = '/tmp/staticfiles'  # Para Heroku, usamos /tmp para archivos estáticos
+    STATIC_ROOT = 'staticfiles'  # Para Heroku, usamos /tmp para archivos estáticos
 
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
