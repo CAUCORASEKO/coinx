@@ -85,13 +85,17 @@ USE_TZ = True
 
 # Staattisten tiedostojen asetukset
 if DEBUG:
+    # En desarrollo (localhost)
     STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Ruta correcta hacia 'web/static'
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Directorio para producción cuando se ejecuta collectstatic
+    STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Esta es la ruta donde están los archivos estáticos en desarrollo
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Aquí especificamos que Django debe usar la carpeta 'staticfiles' dentro del proyecto
+
 else:
+    # En producción (Heroku)
     STATIC_URL = '/static/'
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Para optimización de archivos estáticos en producción
-    STATIC_ROOT = 'staticfiles'  # Para Heroku, usamos /tmp para archivos estáticos
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Usamos la misma carpeta 'staticfiles' para la recolección de archivos estáticos
+
 
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
