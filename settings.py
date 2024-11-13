@@ -87,8 +87,9 @@ USE_TZ = True
 if DEBUG:
     # En desarrollo (localhost)
     STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web/static']  # Esta es la ruta donde están los archivos estáticos en desarrollo
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Aquí especificamos que Django debe usar la carpeta 'staticfiles' dentro del proyecto
+    STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Correcto, la carpeta está en 'web/static'
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Usamos la carpeta staticfiles dentro del proyecto para almacenar los archivos estáticos
+
 
 else:
     # En producción (Heroku)
