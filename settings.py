@@ -87,26 +87,25 @@ USE_TZ = True
 if DEBUG:
     # En desarrollo (localhost)
     STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web/static']
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Para desarrollo
+    STATICFILES_DIRS = [BASE_DIR / 'inversor-main/web/static']  # Ruta donde se encuentran los archivos estáticos (por ejemplo: 'favicon.ico', 'styles.css')
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Directorio donde Django recogerá los archivos estáticos para producción en localhost
 
 else:
     # En producción (Heroku)
     STATIC_URL = '/static/'
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-    STATIC_ROOT = '/tmp/staticfiles'  # Usamos /tmp para los archivos estáticos en Heroku
-
-
-
-
-
-
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Usamos WhiteNoise para optimizar los archivos estáticos
+    STATIC_ROOT = '/tmp/staticfiles'  # Usamos /tmp en Heroku para archivos estáticos, ya que es un espacio de solo lectura
 
 # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimoi staattiset tiedostot tuotannossa
-    # muut middlewarerit...
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimiza los archivos estáticos en producción
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 # Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
