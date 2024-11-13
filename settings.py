@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Raíz del proyecto
 PROJECT_ROOT = BASE_DIR / "inversor-main"
 
-# Yleiset asetukset
+# Yleiset asetukset (Configuraciones generales)
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'coinx-227b6bad0b17.herokuapp.com,localhost,127.0.0.1').split(',')
@@ -18,7 +18,7 @@ CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
 
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
-# Sovellukset
+# Aplicaciones
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,13 +26,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'web',  # Mukautettu sovellus
+    'web',  # Aplicación personalizada
 ]
 
-# Middleware-kerrokset
+# Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotannossa
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise para servir archivos estáticos
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -41,10 +41,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# URL-kokoonpano
+# URL configuration
 ROOT_URLCONF = 'urls'
 
-# Templatet
+# Templates
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -61,15 +61,15 @@ TEMPLATES = [
     },
 ]
 
-# WSGI-sovellus
+# WSGI application
 WSGI_APPLICATION = 'wsgi.application'
 
-# Tietokanta-asetukset
+# Database configuration
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
 
-# Salasanan vahvistimet
+# Password validators
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -77,29 +77,26 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Kansainvälistymisasetukset
+# Internationalization
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Staattisten tiedostojen asetukset
+# Static files settings
 if DEBUG:
     # En desarrollo (localhost)
     STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Correcto, la carpeta está en 'web/static'
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Usamos la carpeta staticfiles dentro del proyecto para almacenar los archivos estáticos
-
+    STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Ruta correcta para los archivos estáticos en desarrollo
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Ruta donde Django recoge los archivos estáticos para producción en localhost
 
 else:
     # En producción (Heroku)
     STATIC_URL = '/static/'
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Usamos la misma carpeta 'staticfiles' para la recolección de archivos estáticos
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Usamos WhiteNoise para optimizar los archivos estáticos
+    STATIC_ROOT = '/tmp/staticfiles'  # Ruta donde Heroku almacena los archivos estáticos (solo lectura)
 
-
-
-# WhiteNoise käytetään staattisten tiedostojen palvelemiseen tuotantoympäristössä
+# WhiteNoise configuration for serving static files in production
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimiza los archivos estáticos en producción
@@ -111,14 +108,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Tarkistus: Tulostetaan BASE_DIR ja PROJECT_ROOT depuraatiota varten
+# Debugging purposes
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
-# Tietokannan oletuskenttä
+# Default auto field
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Sähköpostin asetukset
+# Email settings
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 else:
@@ -130,26 +127,26 @@ else:
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'kzxh kpym soty quxe')
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# CoinPayments API-asetukset
+# CoinPayments API settings
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
 
-# Salausavain-asetukset
+# Encryption settings
 ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='
 if not ENCRYPTION_KEY:
-    print("WARNING: 'ENCRYPTION_KEY' ei ole asetettu ympäristömuuttujissa.", file=sys.stderr)
+    print("WARNING: 'ENCRYPTION_KEY' no está configurado en las variables de entorno.", file=sys.stderr)
 else:
     try:
         Fernet(ENCRYPTION_KEY)
-        print("ENCRYPTION_KEY ladattu oikein ja on kelvollinen.", file=sys.stderr)
+        print("ENCRYPTION_KEY cargado correctamente y es válido.", file=sys.stderr)
     except Exception as e:
-        print(f"ERROR: Salausavain ei kelpaa: {e}", file=sys.stderr)
+        print(f"ERROR: La clave de encriptación no es válida: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
-# Uudelleenohjaus sisäänkirjautumisen jälkeen
+# Post-login redirection
 LOGIN_REDIRECT_URL = '/dashboard/'
 
-# Turvallisuusasetukset tuotantoon
+# Production security settings
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
     SECURE_SSL_REDIRECT = True
@@ -157,7 +154,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-# Lokitustiedot
+# Logging configuration
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -183,3 +180,4 @@ LOGGING = {
         },
     },
 }
+
