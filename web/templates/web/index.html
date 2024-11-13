@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     {% load static %}
+    <!-- Cargar el archivo de estilos en modo local o producción -->
     <link rel="stylesheet" href="{% static 'web/styles.css' %}">
-    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">  <!-- Favicon lisätty -->
+    <link rel="icon" href="{% static 'web/favicon.ico' %}" type="image/x-icon">  <!-- Favicon -->
     <title>Inversor</title>
 </head>
 <body>
@@ -17,7 +18,8 @@
             <p>14 days free trial. No credit card required.</p>
         </div>
         <div class="image-container">
-            <img src="{% static 'web/static/images/front.png' %}" alt="Trading Dashboard"> <!-- Kuvan alt-teksti selittää mitä kuva edustaa -->
+            <!-- Cambiar la ruta de las imágenes para funcionar tanto en localhost como en Heroku -->
+            <img src="{% static 'web/static/images/front.png' %}" alt="Trading Dashboard"> <!-- Imagen del panel de trading -->
 
         </div>
     </main>
