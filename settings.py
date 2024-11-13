@@ -94,7 +94,7 @@ else:
     # En producción (Heroku)
     STATIC_URL = '/static/'
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Usamos WhiteNoise para optimizar los archivos estáticos
-    STATIC_ROOT = '/tmp/staticfiles'  # Ruta donde Heroku almacena los archivos estáticos (solo lectura)
+    STATIC_ROOT = '/app/staticfiles'  # Ajustado para Heroku, para que busque archivos en /app/staticfiles
 
 # WhiteNoise configuration for serving static files in production
 MIDDLEWARE = [
@@ -180,4 +180,3 @@ LOGGING = {
         },
     },
 }
-
