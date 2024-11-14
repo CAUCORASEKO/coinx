@@ -9,36 +9,33 @@
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
-    {% include 'web/header.html' %} <!-- Sisällytä header-tiedosto -->
+    {% include 'web/header.html' %} <!-- Include header -->
 
     <div class="instructions-container">
         <h1>Payment Instructions</h1>
-        <p>You have selected the <strong>{{ plan }}</strong> plan.</p> <!-- Näyttää valitun suunnitelman -->
+        <p>You have selected the <strong>{{ plan }}</strong> plan.</p> <!-- Displays the selected plan -->
 
-        <p>Please send exactly <strong>{{ amount }} USDT</strong> to the following address:</p> <!-- Näyttää maksettavan määrän -->
-        <div class="highlight-text">{{ address }}</div> <!-- Tässä näytämme koko osoitteen -->
+        <p>Please send exactly <strong>{{ amount }} USDT</strong> to the following address:</p> <!-- Displays the amount to send -->
+        <div class="highlight-text">{{ address }}</div> <!-- Displays the payment address -->
 
         {% if memo %}
             <p><strong>Memo MUST be set to:</strong></p>
-            <div class="memo-text">{{ memo }}</div> <!-- Tässä näytämme muistiinpanon -->
+            <div class="memo-text">{{ memo }}</div> <!-- Displays the memo if provided -->
         {% endif %}
 
-        <p>Your transaction ID is:</p> <!-- Näyttää käyttäjän tapahtumatunnuksen -->
-        <div class="highlight-text">{{ transaction_id }}</div> <!-- Tunnus näkyvissä selkeästi -->
-
-        <h2>Important Instructions</h2> <!-- Tärkeät ohjeet -osio -->
+        <h2>Important Instructions</h2> <!-- Important instructions section -->
         <ul class="warning-list">
-            <li>Make sure to send the exact amount of USDT.</li> <!-- Varmista, että lähetät oikean määrän USDT -->
-            <li>Use the correct network: <strong>{{ network }}</strong>.</li> <!-- Käytä oikeaa verkkoa -->
-            <li>Double-check the address and transaction details before confirming.</li> <!-- Tarkista osoite ja tapahtumatiedot ennen vahvistamista -->
+            <li>Make sure to send the exact amount of USDT.</li>
+            <li>Use the correct network: <strong>{{ network }}</strong>.</li>
+            <li>Double-check the address and transaction details before confirming.</li>
         </ul>
 
-        <!-- Muokkaa etikettiä (muokkaa suunnitelmaa) -painike -->
+        <!-- Edit Label button -->
         <div class="edit-label-container">
-            <button class="edit-label-button" onclick="window.location.href='{% url 'payment_subscription' %}'">Edit Label</button> <!-- Siirtyminen suunnitelman muokkaussivulle -->
+            <button class="edit-label-button" onclick="window.location.href='{% url 'payment_subscription' %}'">Edit Label</button>
         </div>
     </div>
 
-    {% include 'web/footer.html' %} <!-- Sisällytä footer-tiedosto -->
+    {% include 'web/footer.html' %} <!-- Include footer -->
 </body>
 </html>
