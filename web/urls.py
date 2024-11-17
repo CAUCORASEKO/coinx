@@ -1,4 +1,3 @@
-# web/urls.py 
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from web import views
@@ -40,4 +39,7 @@ urlpatterns = [
     # Maksusivujen URL:t
     path('payment/', views.payment_subscription, name='payment_subscription'),
     path('payment/instructions/<str:plan>/', views.payment_instructions, name='payment_instructions'),  # Maksuohjeiden URL
+
+    # Coinpayments ipn Url
+    path('coinpayments/ipn/', views.ipn_listener, name='coinpayments_ipn_listener'),
 ]

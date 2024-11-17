@@ -1,6 +1,9 @@
 # views.py
 import logging
 import os
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import hashlib
 from django.conf import settings
 from web.models import Payment
 from web.coinpayments_api import CoinPaymentsAPI
@@ -413,3 +416,47 @@ def payment_history(request):
     payments = Payment.objects.filter(user=request.user).order_by('-created_at')
     return render(request, 'web/payments/payment_history.html', {'payments': payments})
 
+
+
+@csrf_exempt
+def ipn_listener(request):
+    # CoinPayments enviará la notificación a esta URL (URL IPN)
+    if request.method == "POST":
+        ipn_data = request.POST
+
+        # Verificar el IPN usando el secreto (IPN secreto de CoinPayments)
+        ipn_secret = settings.COINPAYMENTS_IPN_SECRET
+        ipn_hash = ipn_data.get('ipn_hash')
+
+        # Concatenar los datos del IPN sin el hash
+        ipn_string = '&'.join(f"{key}={value}" for key, value in ipn_data.items() if key != 'ipn_hash')
+
+        # Calcular el hash con el IPN secreto
+        expected_hash = hashlib.sha512(f"{ipn_string}{ipn_secret}".encode('utf-8')).hexdigest()
+
+        if ipn_hash == expected_hash:
+            # El IPN es válido
+            status = ipn_data.get('status')
+            if status == "100":  # Status 100 significa pago completado
+                transaction_id = ipn_data.get('txn_id')
+                amount = ipn_data.get('amount1')
+                currency = ipn_data.get('currency1')
+                user_id = ipn_data.get('custom')
+
+                # Aquí puedes registrar el pago en tu base de datos
+                # Puedes usar el 'user_id' para encontrar al usuario y registrar el pago
+                try:
+                    payment = Payment.objects.create(
+                        user_id=user_id,
+                        transaction_id=transaction_id,
+                        amount=amount,
+                        currency=currency,
+                        status="completed",
+                    )
+                    return JsonResponse({'status': 'success', 'message': 'Payment recorded'})
+                except Exception as e:
+                    return JsonResponse({'status': 'error', 'message': str(e)})
+
+        return JsonResponse({'status': 'error', 'message': 'Invalid IPN hash'})
+
+    return JsonResponse({'status': 'error', 'message': 'Invalid request method'})

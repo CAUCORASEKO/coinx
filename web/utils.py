@@ -78,3 +78,5 @@ class APIs:
         except BinanceAPIException as e:
             logger.error(f"Virhe Futures-tilin tietojen hakemisessa: {e}")
             return None
+
+
