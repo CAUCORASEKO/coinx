@@ -220,7 +220,7 @@ Run the following commands to set up the database:
 
 **Test Your App**:
 
-    Visit your app URL provided by Heroku to verify the deployment.
+Visit your app URL provided by Heroku to verify the deployment.
 
 
 
@@ -356,4 +356,74 @@ Sovellus voidaan ottaa käyttöön Railwayn kaltaisessa pilvipalvelussa. Varmist
 **Lisenssi**
 
 Tämä projekti on lisensoitu MIT-lisenssillä. Katso lisätietoja LICENSE-tiedostosta.
+
+## Käyttöönotto Herokussa GitHubin kautta
+
+Kun kohtasin ongelmia Binance API
+kanssa Yhdysvalloissa ja Railwayn rajoitukset isännöinnissä, siirsin projektin Herokuun. Alla ovat vaiheet, joita noudatin käyttääkseni projektia GitHubin avulla:
+
+**Valmistele repository**:
+
+Työnnä projektisi koodi GitHub-repositoryyn.
+Varmista, että .env-tiedosto sisältää kaikki vaaditut ympäristömuuttujat, mutta älä työnnä tiedostoa GitHubiin turvallisuussyistä. Nämä lisätään Herokuun erikseen.
+
+**Luo Heroku-sovellus**:
+
+Kirjaudu sisään Heroku Dashboardiin.
+Klikkaa New -> Create New App.
+Syötä yksilöllinen sovelluksen nimi ja valitse alue.
+
+**Yhdistä sovellus GitHubiin**:
+
+Siirry sovelluksesi Deploy-välilehteen Herokussa.
+Valitse Deployment Method-kohdasta GitHub.
+Todenna GitHub, jos sitä vaaditaan, ja etsi repositorysi.
+Klikkaa Connect yhdistääksesi repository Heroku-sovellukseen.
+
+**Lisää ympäristömuuttujat**:
+
+Siirry sovelluksesi Settings-välilehteen Herokussa.
+Klikkaa Reveal Config Vars ja lisää seuraavat muuttujat:
+
+ SECRET_KEY=your_secret_key
+ DEBUG=False
+ DATABASE_URL=your_postgresql_database_url
+ COINPAYMENTS_API_KEY=your_coinpayments_public_key
+ COINPAYMENTS_API_SECRET=your_coinpayments_private_key
+ ENCRYPTION_KEY=your_encryption_key
+
+**Ota automaattiset käyttöönottopäivitykset käyttöön (valinnainen)**:
+
+Deploy-välilehdessä ota käyttöön Automatic Deploys, jotta sovellus päivittyy automaattisesti, kun muutoksia työnnetään GitHub-repositoryyn.
+
+**Ota sovellus käyttöön**:
+
+Selaa Deploy-välilehden alaosaan.
+Valitse haara, jonka haluat ottaa käyttöön (yleensä main), ja napsauta Deploy Branch.
+
+**Aja tietokannan migraatiot**:
+
+**Avaa More-valikosta Run Console Heroku-sovelluksessasi**.
+**Suorita seuraavat komennot tietokannan alustamiseksi**:
+
+ python manage.py makemigrations
+ python manage.py migrate
+
+**Staattisten tiedostojen käsittely**:
+**Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla**:
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+    
+]
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+**Kerää staattiset tiedostot**:
+
+ heroku run python manage.py collectstatic --noinput
+
+**Testaa sovelluksesi**:
+
+Vieraile sovelluksesi URL-osoitteessa varmistaaksesi käyttöönoton onnistumisen.
 
