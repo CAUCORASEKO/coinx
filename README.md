@@ -412,16 +412,16 @@ Valitse haara, jonka haluat ottaa käyttöön (yleensä main), ja napsauta Deplo
 **Staattisten tiedostojen käsittely**:
 **Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla**:
 
- MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+    MIDDLEWARE = [
+     'django.middleware.security.SecurityMiddleware',
+     'whitenoise.middleware.WhiteNoiseMiddleware',
     
- ]
-  STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+   ]
+   STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 **Kerää staattiset tiedostot**:
 
- heroku run python manage.py collectstatic --noinput
+  heroku run python manage.py collectstatic --noinput
 
 **Testaa sovelluksesi**:
 
