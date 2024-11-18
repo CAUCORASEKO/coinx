@@ -168,33 +168,33 @@ def dashboard_view(request):
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
         fernet = Fernet(settings.ENCRYPTION_KEY)
 
-        # Convertimos las claves cifradas a `bytes` en caso de ser necesario
+        # Muunnamme salatut avaimet `bytes`-muotoon tarvittaessa
         api_key_encrypted = user_profile.api_key_encrypted
         api_secret_encrypted = user_profile.api_secret_encrypted
 
-        # Si están en formato `memoryview`, conviértelos a `bytes`
+        # Jos ne ovat `memoryview`-muodossa, muunna ne `bytes`-muotoon
         if isinstance(api_key_encrypted, memoryview):
             api_key_encrypted = api_key_encrypted.tobytes()
         if isinstance(api_secret_encrypted, memoryview):
             api_secret_encrypted = api_secret_encrypted.tobytes()
 
-        # Desciframos las claves API
+        # Puramme API-avaimet salauksesta
         api_key = fernet.decrypt(api_key_encrypted).decode('utf-8')
         api_secret = fernet.decrypt(api_secret_encrypted).decode('utf-8')
         logger.info("Successfully decrypted API keys.")
 
-        # Inicializa el cliente de Binance
+        # Alusta Binance-asiakas
         client = FuturesClient(api_key, api_secret)
         logger.info("Initialized Binance client.")
 
-        # Continua con la lógica para obtener los datos de la cuenta de Binance...
-
+    
         # Hae käyttäjän Spot-tilin saldo
         account_info = client.get_account()
         spot_balance = sum(float(asset['free']) for asset in account_info['balances'] if float(asset['free']) > 0)
         futures_balance = sum(float(balance['balance']) for balance in client.futures_account_balance() if balance['asset'] == 'USDT')
 
-        # Calcula el cambio de portafolio
+        # Laske salkun muutos
+
         portfolio_change = futures_balance - spot_balance
         portfolio_change_percentage = (portfolio_change / spot_balance) * 100 if spot_balance != 0 else 0
 
@@ -420,31 +420,31 @@ def payment_history(request):
 
 @csrf_exempt
 def ipn_listener(request):
-    # CoinPayments enviará la notificación a esta URL (URL IPN)
+    # CoinPayments lähettää ilmoituksen tähän URL-osoitteeseen (IPN-osoite)
     if request.method == "POST":
         ipn_data = request.POST
 
-        # Verificar el IPN usando el secreto (IPN secreto de CoinPayments)
+        # Varmista IPN käyttäen salaisuutta (CoinPayments IPN salaisuus)
         ipn_secret = settings.COINPAYMENTS_IPN_SECRET
         ipn_hash = ipn_data.get('ipn_hash')
 
-        # Concatenar los datos del IPN sin el hash
+        # Yhdistä IPN-tiedot ilman hashia
         ipn_string = '&'.join(f"{key}={value}" for key, value in ipn_data.items() if key != 'ipn_hash')
 
-        # Calcular el hash con el IPN secreto
+        # Laske hash käyttäen IPN-salaisuutta
         expected_hash = hashlib.sha512(f"{ipn_string}{ipn_secret}".encode('utf-8')).hexdigest()
 
         if ipn_hash == expected_hash:
-            # El IPN es válido
+            # IPN on voimassa
             status = ipn_data.get('status')
-            if status == "100":  # Status 100 significa pago completado
+            if status == "100":  # Status 100 tarkoittaa, että maksu on suoritettu
                 transaction_id = ipn_data.get('txn_id')
                 amount = ipn_data.get('amount1')
                 currency = ipn_data.get('currency1')
                 user_id = ipn_data.get('custom')
 
-                # Aquí puedes registrar el pago en tu base de datos
-                # Puedes usar el 'user_id' para encontrar al usuario y registrar el pago
+                # Täällä voit tallentaa maksun tietokantaasi
+                # Voit käyttää 'user_id'-tunnistetta löytääksesi käyttäjän ja tallentaaksesi maksun
                 try:
                     payment = Payment.objects.create(
                         user_id=user_id,
@@ -460,3 +460,4 @@ def ipn_listener(request):
         return JsonResponse({'status': 'error', 'message': 'Invalid IPN hash'})
 
     return JsonResponse({'status': 'error', 'message': 'Invalid request method'})
+
