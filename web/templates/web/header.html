@@ -16,20 +16,20 @@
     <header>
         <nav>
             <div class="container">
-                <!-- Sección del logo -->
+                <!-- Logon osio -->
                 <div class="logo-container">
-                    <!-- Ruta al logo -->
+                    <!-- Polku logoon -->
                     <img src="{% static 'web/images/logo.png' %}" alt="Logo" class="logo-img">
                 </div>
                 <div class="nav-buttons">
                     {% if user.is_authenticated %}
-                        <!-- Si el usuario está autenticado, mostrar el botón de logout -->
+                        <!-- Jos käyttäjä on kirjautunut sisään, näytä logout-painike -->
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
                             <button type="submit" class="button small">Logout</button>
                         </form>
                     {% else %}
-                        <!-- Si el usuario no está autenticado, mostrar los botones de login y registro -->
+                        <!-- Jos käyttäjä ei ole kirjautunut sisään, näytä kirjautumis- ja rekisteröitymispainikkeet -->
                         <a href="{% url 'login' %}" class="button small">Login</a>
                         <a href="{% url 'register' %}" class="button primary">Start Trial</a>
                     {% endif %}

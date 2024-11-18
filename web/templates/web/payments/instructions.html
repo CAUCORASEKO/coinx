@@ -9,33 +9,39 @@
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
-    {% include 'web/header.html' %} <!-- Include header -->
+    {% include 'web/header.html' %} <!-- Sisällytä yläosa -->
 
     <div class="instructions-container">
         <h1>Payment Instructions</h1>
-        <p>You have selected the <strong>{{ plan }}</strong> plan.</p> <!-- Displays the selected plan -->
+        <p>You have selected the <strong>{{ plan }}</strong> plan.</p> <!-- Näyttää valitun suunnitelman -->
 
-        <p>Please send exactly <strong>{{ amount }} USDT</strong> to the following address:</p> <!-- Displays the amount to send -->
-        <div class="highlight-text">{{ address }}</div> <!-- Displays the payment address -->
+
+        <p>Please send exactly <strong>{{ amount }} USDT</strong> to the following address:</p> <!-- Näyttää lähetettävän summan -->
+        <div class="highlight-text">{{ address }}</div> <!-- Näyttää maksun osoitteen -->
+
 
         {% if memo %}
             <p><strong>Memo MUST be set to:</strong></p>
-            <div class="memo-text">{{ memo }}</div> <!-- Displays the memo if provided -->
+            <div class="memo-text">{{ memo }}</div> <!-- Näyttää muistiinpanon, jos sellainen on annettu -->
+
         {% endif %}
 
-        <h2>Important Instructions</h2> <!-- Important instructions section -->
+        <h2>Important Instructions</h2> <!-- Tärkeiden ohjeiden osio -->
+
         <ul class="warning-list">
             <li>Make sure to send the exact amount of USDT.</li>
             <li>Use the correct network: <strong>{{ network }}</strong>.</li>
             <li>Double-check the address and transaction details before confirming.</li>
         </ul>
 
-        <!-- Edit Label button -->
+        <!-- Muokkaa tunnistetta -painike -->
+
         <div class="edit-label-container">
             <button class="edit-label-button" onclick="window.location.href='{% url 'payment_subscription' %}'">Edit Label</button>
         </div>
     </div>
 
-    {% include 'web/footer.html' %} <!-- Include footer -->
+    {% include 'web/footer.html' %} <!-- Sisällytä alatunniste -->
+
 </body>
 </html>
