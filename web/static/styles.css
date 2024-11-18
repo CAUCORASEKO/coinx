@@ -1,4 +1,5 @@
-/* General styles */
+/* Yleiset tyylit */
+
 body {
     font-family: 'Arial', sans-serif;
     background-color: #f4f6f9;
@@ -7,7 +8,7 @@ body {
     padding: 0;
 }
 
-/* Variables CSS */
+/* CSS-muuttujat */
 :root {
     --primary-color: #007bff;
     --primary-hover-color: #0056b3;
@@ -17,7 +18,7 @@ body {
     --danger-background: #ffe6e6;
 }
 
-/* Header */
+/* Yläosa */
 header {
     background-color: #fff;
     box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
@@ -57,7 +58,7 @@ header nav .container {
 
 .nav-buttons .button:hover {
     background-color: var(--primary-hover-color);
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* Añade más profundidad */
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* Lisää syvyyttä */
 }
 
 .nav-buttons .button.small {
@@ -68,7 +69,7 @@ header nav .container {
     background-color: var(--primary-color);
 }
 
-/* Responsive header styles */
+/* Responsiivisen yläosan tyylit */
 @media (max-width: 768px) {
     header nav .container {
         flex-direction: column;
@@ -82,7 +83,7 @@ header nav .container {
     }
 }
 
-/* Main Container */
+/* Pääsäilö */
 .main-container {
     display: flex;
     justify-content: space-between;
@@ -90,7 +91,7 @@ header nav .container {
     padding: 50px;
     background-color: #f4f6f9;
     max-width: 1200px;
-    margin: 0 auto; /* Centrar el contenedor en pantallas grandes */
+    margin: 0 auto; /* Keskittää säilö suuremmilla näytöillä */
 }
 
 .text-content {
@@ -212,7 +213,7 @@ footer {
     }
 }
 
-/* Login Container */
+/* Kirjautumisen säilö */
 .login-container {
     max-width: 400px;
     margin: 80px auto;
@@ -275,7 +276,7 @@ footer {
     text-decoration: underline;
 }
 
-/* Register Container */
+/* Rekisteröitymisen säilö */
 .register-container {
     max-width: 400px;
     margin: 50px auto;
@@ -346,7 +347,7 @@ footer {
     border-radius: 5px;
 }
 
-/* Reset Password Container */
+/* Salasanan nollauksen säilö */
 .reset-password-container {
     max-width: 400px;
     margin: 50px auto;
@@ -432,20 +433,21 @@ footer {
     background-color: #ff1a1a;
 }
 
-/* Contenedor general de la selección de planes */
+/* Suunnitelmien valinnan yleinen säilö */
 .select-plan-container {
-    max-width: 1000px; /* Ancho máximo del contenedor */
-    margin: 50px auto; /* Centra el contenedor */
-    padding: 30px; /* Añade espacio interno */
-    background-color: #fff; /* Fondo blanco */
-    border-radius: 10px; /* Bordes redondeados */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
-    text-align: center; /* Alinea el texto al centro */
+    max-width: 1000px; /* Säilön maksimileveys */
+    margin: 50px auto; /* Keskittää säilön */
+    padding: 30px; /* Lisää sisätilaa */
+    background-color: #fff; /* Valkoinen taustaväri */
+    border-radius: 10px; /* Pyöristetyt reunat */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Pehmeä varjo */
+    text-align: center; /* Kohdistaa tekstin keskelle */
     display: flex;
-    justify-content: space-around; /* Espacio uniforme entre los planes */
+    justify-content: space-around; /* Tasainen tila suunnitelmien välillä */
 }
 
-/* Estilos para las tarjetas de planes */
+
+/* Suunnitelmakorttien tyylit */
 .plan-card {
     background-color: #f8f9fa;
     border-radius: 15px;
@@ -488,7 +490,7 @@ footer {
     background-color: var(--primary-hover-color);
 }
 
-/* Destaca la tarjeta más popular */
+/* Korostaa suosituimman kortin */
 .plan-card.popular {
     position: relative;
 }
@@ -506,7 +508,8 @@ footer {
     transform: rotate(20deg);
 }
 
-/* Estilos generales */
+/* Yleiset tyylit */
+
 body {
     font-family: 'Arial', sans-serif;
     background-color: #f4f6f9;
