@@ -153,6 +153,78 @@ Deploy and access your application through the Railway domain.**
 This project is licensed under the MIT License. See the LICENSE file for more details.
 
 
+### Deploying to Heroku using GitHub
+
+After encountering issues with the Binance API in the U.S. and Railway's hosting limitations, I migrated the project to Heroku. Below are the steps I followed to deploy the project using GitHub:
+
+    Prepare Your Repository:
+        Push your project code to a GitHub repository.
+        Ensure your .env file contains all required environment variables, but do not push it to GitHub for security reasons. These will be added to Heroku separately.
+
+    Create a Heroku App:
+        Log in to your Heroku Dashboard.
+        Click on New -> Create New App.
+        Enter a unique app name and choose your region.
+
+    Connect Your App to GitHub:
+        Go to the Deploy tab in your Heroku app.
+        Under Deployment Method, select GitHub.
+        Authenticate with GitHub if needed and search for your repository.
+        Click Connect to link the repository to your Heroku app.
+
+    Set Environment Variables:
+    Navigate to the Settings tab in your Heroku app.
+    Click Reveal Config Vars and add the following variables:
+
+         SECRET_KEY=your_secret_key
+         DEBUG=False
+         DATABASE_URL=your_postgresql_database_url
+         OINPAYMENTS_API_KEY=your_coinpayments_public_key
+         COINPAYMENTS_API_SECRET=your_coinpayments_private_key
+         ENCRYPTION_KEY=your_encryption_key
+
+
+**Enable Automatic Deployments (Optional)**:
+
+On the Deploy tab, enable Automatic Deploys to redeploy the app whenever changes are pushed to the GitHub repository.
+
+**Deploy the Application**:
+
+Scroll to the bottom of the Deploy tab.
+Select the branch you want to deploy (usually main) and click Deploy Branch.
+
+**Run Database Migrations**:
+
+Open the More dropdown in your Heroku app and select Run Console.
+Run the following commands to set up the database:
+
+ python manage.py makemigrations
+ python manage.py migrate
+ 
+**Handle Static Files**:
+
+**Ensure that static files are properly handled using Whitenoise**:
+
+     MIDDLEWARE = [
+      'django.middleware.security.SecurityMiddleware',
+      'whitenoise.middleware.WhiteNoiseMiddleware',
+   
+    ]
+     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+
+**Collect static files**:
+
+    heroku run python manage.py collectstatic --noinput
+
+
+**Test Your App**:
+
+    Visit your app URL provided by Heroku to verify the deployment.
+
+
+
+
 # **Inversor-projekti - Automatisoitu kryptokaupankäyntialusta**
 
 Tervetuloa Inversor-projektiin! Tämä alusta on suunniteltu automatisoitua kryptovaluuttakauppaa varten, ja se tarjoaa käyttäjäystävällisen käyttöliittymän sekä aloitteleville että kokeneille treidaajille. Järjestelmä integroituu useisiin kaupankäyntialustoihin ja API-rajapintoihin, tarjoten edistyneitä automaatiotyökaluja ja reaaliaikaisen sijoitusten seurannan.
@@ -284,3 +356,4 @@ Sovellus voidaan ottaa käyttöön Railwayn kaltaisessa pilvipalvelussa. Varmist
 **Lisenssi**
 
 Tämä projekti on lisensoitu MIT-lisenssillä. Katso lisätietoja LICENSE-tiedostosta.
+
