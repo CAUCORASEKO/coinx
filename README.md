@@ -382,8 +382,8 @@ Klikkaa Connect yhdistääksesi repository Heroku-sovellukseen.
 
 **Lisää ympäristömuuttujat**:
 
-Siirry sovelluksesi Settings-välilehteen Herokussa.
-Klikkaa Reveal Config Vars ja lisää seuraavat muuttujat:
+**Siirry sovelluksesi Settings-välilehteen Herokussa**.
+**Klikkaa Reveal Config Vars ja lisää seuraavat muuttujat**:
 
  SECRET_KEY=your_secret_key
  DEBUG=False
@@ -412,12 +412,12 @@ Valitse haara, jonka haluat ottaa käyttöön (yleensä main), ja napsauta Deplo
 **Staattisten tiedostojen käsittely**:
 **Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla**:
 
-MIDDLEWARE = [
+ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     
-]
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+ ]
+  STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 **Kerää staattiset tiedostot**:
 
