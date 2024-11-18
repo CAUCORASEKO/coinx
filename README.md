@@ -401,13 +401,13 @@ Kun kohtasin ongelmia Binance API:n kanssa Yhdysvalloissa ja Railwayn rajoitukse
 1. Avaa **More**-valikosta **Run Console** Heroku-sovelluksessasi.
 2. Suorita seuraavat komennot tietokannan alustamiseksi:
 ```bash
-python manage.py makemigrations
-python manage.py migrate
+ python manage.py makemigrations
+ python manage.py migrate
 
 Staattisten tiedostojen käsittely:
 
 Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla. Lisää seuraava koodi settings.py-tiedostoon:
 
 Kerää staattiset tiedostot:
-```bash
+
  heroku run python manage.py collectstatic --noinput
