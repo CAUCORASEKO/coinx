@@ -357,7 +357,7 @@ footer {
     box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Widgets Container */
+/* Widget-säilö */
 .dashboard-container {
     width: 100%;
     max-width: 1200px;
@@ -365,7 +365,7 @@ footer {
     padding: 20px;
 }
 
-/* Grid for widgets */
+/* Widget-ruudukko */
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -386,13 +386,13 @@ footer {
     margin-bottom: 15px;
 }
 
-/* Pie Chart */
+/* Ympyrädiagrammi */
 #balance-chart {
     height: 200px; 
     margin-bottom: 15px;
 }
 
-/* Coin Table */
+/* Kolikkotaulukko */
 .coin-table {
     width: 100%;
     border-collapse: collapse;
