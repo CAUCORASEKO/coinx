@@ -341,6 +341,10 @@ def payment_instructions(request, plan):
         'network': network
     })
 
+
+
+logger = logging.getLogger(__name__)
+
 @login_required
 def create_payment(request, plan):
     # Alustetaan API avaimilla
@@ -409,6 +413,7 @@ def create_payment(request, plan):
         logger.error(f"Virhe luotaessa tapahtumaa: {str(e)}")
         messages.error(request, f"Error: {str(e)}")
         return redirect('payment_subscription')
+
 
 # Käyttäjän maksuhistorian näkymä
 @login_required
