@@ -403,11 +403,13 @@ Kun kohtasin ongelmia Binance API:n kanssa Yhdysvalloissa ja Railwayn rajoitukse
 ```bash
  python manage.py makemigrations
  python manage.py migrate
+ ```
 
 Staattisten tiedostojen käsittely:
 
 Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla. Lisää seuraava koodi settings.py-tiedostoon:
 
 Kerää staattiset tiedostot:
-
+```bash
  heroku run python manage.py collectstatic --noinput
+```
