@@ -4,102 +4,101 @@ from pathlib import Path
 from cryptography.fernet import Fernet
 import dj_database_url
 
-# BASE_DIR indica la raíz del proyecto
+# BASE_DIR viittaa projektin juurihakemistoon
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Raíz del proyecto
+# Projektin juurihakemisto
 PROJECT_ROOT = BASE_DIR / "inversor-main"
 
-# Yleiset asetukset (Configuraciones generales)
-SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'coinx-227b6bad0b17.herokuapp.com,localhost,127.0.0.1').split(',')
-CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
+# Yleiset asetukset
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-05zaqfi0rmq(+6xw70jpted)-6wy*$lnp&)&4k=(6-x-no)fa0')  # Salainen avain
+DEBUG = os.getenv('DEBUG', 'True') == 'True'  # Debug-tila
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'coinx-227b6bad0b17.herokuapp.com,localhost,127.0.0.1').split(',')  # Sallitut isännät
+CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']  # Luotetut CSRF-alkuperät
 
 BASE_URL = "https://coinx-227b6bad0b17.herokuapp.com"
 
-# Aplicaciones
+# Sovellukset
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'web',  # Aplicación personalizada
+    'django.contrib.admin',  # Admin-paneeli
+    'django.contrib.auth',  # Autentikointi
+    'django.contrib.contenttypes',  # Sisältötyypit
+    'django.contrib.sessions',  # Istunnot
+    'django.contrib.messages',  # Viestit
+    'django.contrib.staticfiles',  # Staattiset tiedostot
+    'web',  # Mukautettu sovellus
 ]
 
 # Middleware
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise para servir archivos estáticos
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.security.SecurityMiddleware',  # Suojaus
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise staattisia tiedostoja varten
+    'django.contrib.sessions.middleware.SessionMiddleware',  # Istuntomiddleware
+    'django.middleware.common.CommonMiddleware',  # Yleinen middleware
+    'django.middleware.csrf.CsrfViewMiddleware',  # CSRF-suojaus
+    'django.contrib.auth.middleware.AuthenticationMiddleware',  # Autentikointimiddleware
+    'django.contrib.messages.middleware.MessageMiddleware',  # Viestien käsittely
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',  # Clickjacking-suojaus
 ]
 
-# URL configuration
+# URL-konfiguraatio
 ROOT_URLCONF = 'urls'
 
-# Templates
+# Mallipohjat
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'web/templates'],
-        'APP_DIRS': True,
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',  # Käytettävä mallipohjajärjestelmä
+        'DIRS': [BASE_DIR / 'web/templates'],  # Mallipohjien hakemistot
+        'APP_DIRS': True,  # Sovellusten mallipohjien käyttö
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.debug',  # Debug-tiedot
+                'django.template.context_processors.request',  # Pyyntö-objekti
+                'django.contrib.auth.context_processors.auth',  # Autentikointikonteksti
+                'django.contrib.messages.context_processors.messages',  # Viestikonteksti
             ],
         },
     },
 ]
 
-# WSGI application
+# WSGI-sovellus
 WSGI_APPLICATION = 'wsgi.application'
 
-# Database configuration
+# Tietokanta-asetukset
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "db.sqlite3"}'))
 }
 
-# Password validators
+# Salasanan validointiasetukset
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},  # Käyttäjäkohtainen validointi
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},  # Vähimmäispituus
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},  # Yleiset salasanat
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},  # Numeeriset salasanat
 ]
 
-# Internationalization
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'UTC'
-USE_I18N = True
-USE_TZ = True
+# Kansainvälistyminen ja aikavyöhykkeet
+LANGUAGE_CODE = 'en-us'  # Kieli
+TIME_ZONE = 'UTC'  # Aikavyöhyke
+USE_I18N = True  # Kansainvälistymisen käyttö
+USE_TZ = True  # Aikavyöhykkeiden käyttö
 
-# Static files settings
+# Staattisten tiedostojen asetukset
 if DEBUG:
-    # En desarrollo (localhost)
-    STATIC_URL = '/static/'
-    STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Ruta correcta para los archivos estáticos en desarrollo
-    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Ruta donde Django recoge los archivos estáticos para producción en localhost
-
+    # Kehitystilassa
+    STATIC_URL = '/static/'  # Staattisten tiedostojen URL
+    STATICFILES_DIRS = [BASE_DIR / 'web' / 'static']  # Kehityksen staattisten tiedostojen sijainti
+    STATIC_ROOT = BASE_DIR / 'staticfiles'  # Tuotannon kerättyjen tiedostojen sijainti
 else:
-    # En producción (Heroku)
+    # Tuotantotilassa
     STATIC_URL = '/static/'
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # Usamos WhiteNoise para optimizar los archivos estáticos
-    STATIC_ROOT = '/app/staticfiles'  # Ajustado para Heroku, para que busque archivos en /app/staticfiles
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'  # WhiteNoise-optimoitu varastointi
+    STATIC_ROOT = '/app/staticfiles'  # Heroku-spesifinen sijainti
 
-# WhiteNoise configuration for serving static files in production
+# WhiteNoise staattisten tiedostojen palveluun tuotannossa
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimiza los archivos estáticos en producción
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise optimoi staattiset tiedostot
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -108,74 +107,74 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Debugging purposes
+# Debug-tiedot tulostettavaksi
 print("BASE_DIR:", BASE_DIR)
 print("PROJECT_ROOT:", PROJECT_ROOT)
 
-# Default auto field
+# Oletuskenttä malliobjekteille
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Email settings
+# Sähköpostiasetukset
 if DEBUG:
-    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # Tulostus konsoliin
 else:
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-    EMAIL_HOST = 'smtp.gmail.com'
-    EMAIL_PORT = 587
-    EMAIL_USE_TLS = True
-    EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'projektiraseko@gmail.com')
-    EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'kzxh kpym soty quxe')
-    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'  # SMTP-käyttö
+    EMAIL_HOST = 'smtp.gmail.com'  # Sähköpostipalvelin
+    EMAIL_PORT = 587  # SMTP-portti
+    EMAIL_USE_TLS = True  # TLS-salaus
+    EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'projektiraseko@gmail.com')  # Sähköpostin käyttäjä
+    EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', 'kzxh kpym soty quxe')  # Salasana
+    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER  # Lähettäjän sähköposti
 
-# CoinPayments API settings
+# CoinPayments API -asetukset
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
 
-# Encryption settings
-ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='
+# Salausasetukset
+ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='  # Salausavain
 if not ENCRYPTION_KEY:
-    print("WARNING: 'ENCRYPTION_KEY' no está configurado en las variables de entorno.", file=sys.stderr)
+    print("VAROITUS: 'ENCRYPTION_KEY' ei ole määritetty ympäristömuuttujissa.", file=sys.stderr)
 else:
     try:
-        Fernet(ENCRYPTION_KEY)
-        print("ENCRYPTION_KEY cargado correctamente y es válido.", file=sys.stderr)
+        Fernet(ENCRYPTION_KEY)  # Tarkistetaan avaimen kelpoisuus
+        print("ENCRYPTION_KEY ladattu ja kelvollinen.", file=sys.stderr)
     except Exception as e:
-        print(f"ERROR: La clave de encriptación no es válida: {e}", file=sys.stderr)
+        print(f"VIRHE: Salausavain ei ole kelvollinen: {e}", file=sys.stderr)
         ENCRYPTION_KEY = None
 
-# Post-login redirection
+# Sisäänkirjautumisen jälkeinen uudelleenohjaus
 LOGIN_REDIRECT_URL = '/dashboard/'
 
-# Production security settings
+# Tuotannon suojausasetukset
 if not DEBUG:
-    CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']
-    SECURE_SSL_REDIRECT = True
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    CSRF_TRUSTED_ORIGINS = ['https://coinx-227b6bad0b17.herokuapp.com']  # Luotetut CSRF-alkuperät
+    SECURE_SSL_REDIRECT = True  # Ohjataan HTTPS:ään
+    SESSION_COOKIE_SECURE = True  # Istuntoevästeet vain HTTPS:lle
+    CSRF_COOKIE_SECURE = True  # CSRF-evästeet vain HTTPS:lle
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # Proxyn SSL-tiedot
 
-# Logging configuration
+# Lokiasetukset
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {
         'console': {
-            'class': 'logging.StreamHandler',
+            'class': 'logging.StreamHandler',  # Tulostus konsoliin
         },
     },
     'root': {
         'handlers': ['console'],
-        'level': 'DEBUG',
+        'level': 'DEBUG',  # Pääjuuren debug-taso
     },
     'loggers': {
         'django': {
             'handlers': ['console'],
-            'level': 'DEBUG',
+            'level': 'DEBUG',  # Django-sovelluksen lokitus
             'propagate': True,
         },
         'web': {
             'handlers': ['console'],
-            'level': 'DEBUG',
+            'level': 'DEBUG',  # Mukautetun sovelluksen lokitus
             'propagate': True,
         },
     },
