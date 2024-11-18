@@ -359,71 +359,55 @@ Tämä projekti on lisensoitu MIT-lisenssillä. Katso lisätietoja LICENSE-tiedo
 
 ## Käyttöönotto Herokussa GitHubin kautta
 
-Kun kohtasin ongelmia Binance API
-kanssa Yhdysvalloissa ja Railwayn rajoitukset isännöinnissä, siirsin projektin Herokuun. Alla ovat vaiheet, joita noudatin käyttääkseni projektia GitHubin avulla:
+Kun kohtasin ongelmia Binance API:n kanssa Yhdysvalloissa ja Railwayn rajoitukset isännöinnissä, siirsin projektin Herokuun. Alla ovat vaiheet, joita noudatin käyttääkseni projektia GitHubin avulla:
 
 **Valmistele repository**:
 
-Työnnä projektisi koodi GitHub-repositoryyn.
-Varmista, että .env-tiedosto sisältää kaikki vaaditut ympäristömuuttujat, mutta älä työnnä tiedostoa GitHubiin turvallisuussyistä. Nämä lisätään Herokuun erikseen.
+- Työnnä projektisi koodi GitHub-repositoryyn.
+- Varmista, että `.env`-tiedosto sisältää kaikki vaaditut ympäristömuuttujat, mutta älä työnnä tiedostoa GitHubiin turvallisuussyistä. Nämä lisätään Herokuun erikseen.
 
 **Luo Heroku-sovellus**:
 
-Kirjaudu sisään Heroku Dashboardiin.
-Klikkaa New -> Create New App.
-Syötä yksilöllinen sovelluksen nimi ja valitse alue.
+1. Kirjaudu sisään [Heroku Dashboardiin](https://dashboard.heroku.com/).
+2. Klikkaa **New -> Create New App**.
+3. Syötä yksilöllinen sovelluksen nimi ja valitse alue.
 
 **Yhdistä sovellus GitHubiin**:
 
-Siirry sovelluksesi Deploy-välilehteen Herokussa.
-Valitse Deployment Method-kohdasta GitHub.
-Todenna GitHub, jos sitä vaaditaan, ja etsi repositorysi.
-Klikkaa Connect yhdistääksesi repository Heroku-sovellukseen.
+1. Siirry sovelluksesi **Deploy**-välilehteen Herokussa.
+2. Valitse **Deployment Method**-kohdasta **GitHub**.
+3. Todenna GitHub, jos sitä vaaditaan, ja etsi repositorysi.
+4. Klikkaa **Connect** yhdistääksesi repository Heroku-sovellukseen.
 
 **Lisää ympäristömuuttujat**:
 
-**Siirry sovelluksesi Settings-välilehteen Herokussa**.
-**Klikkaa Reveal Config Vars ja lisää seuraavat muuttujat**:
+1. Siirry sovelluksesi **Settings**-välilehteen Herokussa.
+2. Klikkaa **Reveal Config Vars** ja lisää seuraavat muuttujat:
 
- SECRET_KEY=your_secret_key
- DEBUG=False
- DATABASE_URL=your_postgresql_database_url
- COINPAYMENTS_API_KEY=your_coinpayments_public_key
- COINPAYMENTS_API_SECRET=your_coinpayments_private_key
- ENCRYPTION_KEY=your_encryption_key
+   SECRET_KEY=your_secret_key DEBUG=False DATABASE_URL=your_postgresql_database_url COINPAYMENTS_API_KEY=your_coinpayments_public_key COINPAYMENTS_API_SECRET=your_coinpayments_private_key ENCRYPTION_KEY=your_encryption_key
+
 
 **Ota automaattiset käyttöönottopäivitykset käyttöön (valinnainen)**:
 
-Deploy-välilehdessä ota käyttöön Automatic Deploys, jotta sovellus päivittyy automaattisesti, kun muutoksia työnnetään GitHub-repositoryyn.
+- Deploy-välilehdessä ota käyttöön **Automatic Deploys**, jotta sovellus päivittyy automaattisesti, kun muutoksia työnnetään GitHub-repositoryyn.
 
 **Ota sovellus käyttöön**:
 
-Selaa Deploy-välilehden alaosaan.
-Valitse haara, jonka haluat ottaa käyttöön (yleensä main), ja napsauta Deploy Branch.
+1. Selaa **Deploy**-välilehden alaosaan.
+2. Valitse haara, jonka haluat ottaa käyttöön (yleensä `main`), ja napsauta **Deploy Branch**.
 
 **Aja tietokannan migraatiot**:
 
-**Avaa More-valikosta Run Console Heroku-sovelluksessasi**.
-**Suorita seuraavat komennot tietokannan alustamiseksi**:
+1. Avaa **More**-valikosta **Run Console** Heroku-sovelluksessasi.
+2. Suorita seuraavat komennot tietokannan alustamiseksi:
+```bash
+python manage.py makemigrations
+python manage.py migrate
 
- python manage.py makemigrations
- python manage.py migrate
+Staattisten tiedostojen käsittely:
 
-**Staattisten tiedostojen käsittely**:
-**Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla**:
+Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla. Lisää seuraava koodi settings.py-tiedostoon:
 
-    MIDDLEWARE = [
-     'django.middleware.security.SecurityMiddleware',
-     'whitenoise.middleware.WhiteNoiseMiddleware',
-    
-   ]
-   STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
-**Kerää staattiset tiedostot**:
-
-  heroku run python manage.py collectstatic --noinput
-
-**Testaa sovelluksesi**:
-
-Vieraile sovelluksesi URL-osoitteessa varmistaaksesi käyttöönoton onnistumisen.
-
+Kerää staattiset tiedostot:
+```bash
+ heroku run python manage.py collectstatic --noinput
