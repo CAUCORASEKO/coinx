@@ -1,17 +1,14 @@
-# views.py
 import logging
-import os
+import requests
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import hashlib
+from web.models import Payment, UserProfile
 from django.conf import settings
-from web.models import Payment
 from web.coinpayments_api import CoinPaymentsAPI
 from django.shortcuts import render
-from django.conf import settings
 from binance.client import Client as FuturesClient  # Futuuri-asiakas
 from django.shortcuts import render, redirect, get_object_or_404
-from django.conf import settings
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
@@ -168,11 +165,11 @@ def dashboard_view(request):
         # Salausobjektin luonti käyttäen ENCRYPTION_KEY-asetusta
         fernet = Fernet(settings.ENCRYPTION_KEY)
 
-        # Muunnamme salatut avaimet `bytes`-muotoon tarvittaessa
+        # Muunnamme salatut avaimet bytes-muotoon tarvittaessa
         api_key_encrypted = user_profile.api_key_encrypted
         api_secret_encrypted = user_profile.api_secret_encrypted
 
-        # Jos ne ovat `memoryview`-muodossa, muunna ne `bytes`-muotoon
+        # Jos ne ovat memoryview-muodossa, muunna ne bytes-muotoon
         if isinstance(api_key_encrypted, memoryview):
             api_key_encrypted = api_key_encrypted.tobytes()
         if isinstance(api_secret_encrypted, memoryview):
@@ -475,3 +472,95 @@ def ipn_listener(request):
 
     return JsonResponse({'status': 'error', 'message': 'Invalid request method'})
 
+
+# -------------------------------------------------
+# Telegram-kutsulinkin luominen
+#--------------------------------------------------
+
+@csrf_exempt
+def ipn_listener(request):
+    # CoinPayments lähettää ilmoituksen tähän URL-osoitteeseen (IPN-osoitteeseen)
+    if request.method == "POST":
+        ipn_data = request.POST
+
+        # Varmista IPN käyttäen salaisuutta (CoinPayments IPN salaisuus)
+        ipn_secret = settings.COINPAYMENTS_IPN_SECRET
+        ipn_hash = ipn_data.get('ipn_hash')
+
+        # Yhdistä IPN-tiedot ilman hashia
+        ipn_string = '&'.join(f"{key}={value}" for key, value in ipn_data.items() if key != 'ipn_hash')
+
+        # Laske hash käyttäen IPN-salaisuutta
+        expected_hash = hashlib.sha512(f"{ipn_string}{ipn_secret}".encode('utf-8')).hexdigest()
+
+        if ipn_hash == expected_hash:
+            # IPN on voimassa
+            status = ipn_data.get('status')
+            if status == "100":  # Status 100 tarkoittaa, että maksu on suoritettu
+                transaction_id = ipn_data.get('txn_id')
+                amount = ipn_data.get('amount1')
+                currency = ipn_data.get('currency1')
+                user_id = ipn_data.get('custom')  # Tämä on käyttäjän tunniste (custom)
+
+                # Tallenna maksutapahtuma tietokantaan
+                try:
+                    payment = Payment.objects.create(
+                        user_id=user_id,
+                        transaction_id=transaction_id,
+                        amount=amount,
+                        currency=currency,
+                        status="completed",  # Ilmoitetaan maksun olevan valmis
+                    )
+
+                    # Hae käyttäjä ja luo kutsulinkki Telegramiin
+                    user = User.objects.get(id=user_id)
+                    user_profile = UserProfile.objects.get(user=user)
+
+                    # Generoi Telegram kutsulinkki
+                    telegram_link = generate_telegram_invite_link()
+
+                    # Lähetä käyttäjälle sähköposti kutsulinkillä
+                    send_telegram_invite_email(user, telegram_link)
+
+                    return JsonResponse({'status': 'success', 'message': 'Payment recorded and invitation sent'})
+
+                except Exception as e:
+                    logger.error(f"Error processing payment or sending invitation: {e}")
+                    return JsonResponse({'status': 'error', 'message': f'Error processing payment: {str(e)}'})
+
+        return JsonResponse({'status': 'error', 'message': 'Invalid IPN hash'})
+
+    return JsonResponse({'status': 'error', 'message': 'Invalid request method'})
+
+def generate_telegram_invite_link():
+    """Genera un enlace de invitación al grupo de Telegram."""
+    bot_token = settings.TELEGRAM_BOT_TOKEN
+    chat_id = settings.TELEGRAM_CHAT_ID
+    url = f"https://api.telegram.org/bot{bot_token}/exportChatInviteLink"
+
+    try:
+        response = requests.get(url, params={'chat_id': chat_id})
+        response_data = response.json()
+
+        if response.status_code == 200 and 'result' in response_data:
+            return response_data['result']
+        else:
+            logger.error(f"Error al generar el enlace de Telegram: {response_data}")
+            return None
+    except Exception as e:
+        logger.error(f"Error al conectarse a la API de Telegram: {e}")
+        return None
+
+
+def send_telegram_invite_email(user, telegram_link):
+    """Lähetä sähköpostia, joka sisältää Telegramin kutsulinkin."""
+    try:
+        send_mail(
+            'Your Telegram Invite Link',
+            f'Hello {user.username},\n\nYou have successfully paid and you can now join our private Telegram group using the following link:\n\n{telegram_link}',
+            settings.EMAIL_HOST_USER,
+            [user.email],
+            fail_silently=False,
+        )
+    except Exception as e:
+        logger.error(f"Error sending email: {e}")

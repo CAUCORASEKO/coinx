@@ -127,8 +127,16 @@ else:
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER  # Lähettäjän sähköposti
 
 # CoinPayments API -asetukset
+import os
+
+# CoinPayments API -asetukset
 COINPAYMENTS_API_KEY = os.getenv('COINPAYMENTS_API_KEY')
 COINPAYMENTS_API_SECRET = os.getenv('COINPAYMENTS_API_SECRET')
+
+# Telegram-asetukset
+TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
+TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
+
 
 # Salausasetukset
 ENCRYPTION_KEY = b'pkx0QTEggCmVkVwWoHXVzivoNw8AHd9KxLvYU1piCCQ='  # Salausavain
