@@ -1,4 +1,3 @@
-# forms.py 
 from django import forms
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -39,6 +38,13 @@ class RegistrationForm(forms.ModelForm):
         if User.objects.filter(username=username).exists():
             raise ValidationError("Username already exists")  # Käyttäjänimi on jo olemassa
         return username
+    
+    def clean_email(self):
+        # Tarkista, onko sähköposti jo käytössä
+        email = self.cleaned_data.get('email')
+        if User.objects.filter(email=email).exists():
+            raise ValidationError("This email is already registered.")  # Sähköposti on jo käytössä
+        return email
 
     def clean(self):
         cleaned_data = super().clean()
@@ -50,6 +56,7 @@ class RegistrationForm(forms.ModelForm):
             raise ValidationError("Passwords do not match")  # Salasanat eivät täsmää
 
         return cleaned_data
+
 
 # Lomake API-avainten päivittämistä varten
 class ApiKeyForm(forms.Form):
