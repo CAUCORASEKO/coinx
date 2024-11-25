@@ -653,25 +653,18 @@ button {
 }
 
 
-/* Palautuspainike säiliö */
-.return-dashboard-container {
-    text-align: center;  /* Keskittää painikkeen vaakasuunnassa */
-    margin-top: 40px;  /* Lisää tilaa korttien ja painikkeen väliin */
-    margin-bottom: 30px;  /* Lisää tilaa painikkeen alapuolelle */
-}
-
 /* Palautuspainike tyyli */
 .return-dashboard-container {
     text-align: center;
-    margin-top: 30px;
-    margin-bottom: 20px;
+    margin-top: 20px; /* Ajustado el margen superior para mantener el espacio adecuado */
+    margin-bottom: 30px; /* Asegura suficiente espacio debajo del botón */
     display: flex;
-    justify-content: center; /* Varmistaa, että nappi on keskitetty */
+    justify-content: center; /* Centra el botón horizontalmente */
 }
 
 .return-dashboard-container .btn {
     font-size: 16px;
-    padding: 10px 20px;
+    padding: 12px 24px; /* Ajuste del padding para que se vea más grande y centrado */
     background-color: #007bff;
     color: white;
     border: none;
@@ -679,9 +672,9 @@ button {
     text-decoration: none;
     cursor: pointer;
     display: inline-block;
-    margin-top: 10px; /* Varmistaa, että nappi ei ole liian lähellä muita elementtejä */
+    margin-top: 10px; /* Espacio entre el botón y el contenedor */
 }
 
 .return-dashboard-container .btn:hover {
-    background-color: #0056b3; /* Muuttaa napin väriä, kun hiiri on päällä */
+    background-color: #0056b3;
 }
