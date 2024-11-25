@@ -656,7 +656,8 @@ button {
 /* Palautuspainike tyyli */
 .return-dashboard-container {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 30px;
+    margin-bottom: 20px;
 }
 
 .return-dashboard-container .btn {
@@ -668,6 +669,8 @@ button {
     border-radius: 5px;
     text-decoration: none;
     cursor: pointer;
+    display: inline-block;
+    margin-top: 10px; 
 }
 
 .return-dashboard-container .btn:hover {
