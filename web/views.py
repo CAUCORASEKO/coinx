@@ -17,6 +17,11 @@ from django.contrib import messages
 from web.forms import RegistrationForm, ApiKeyForm
 from web.models import UserProfile
 from cryptography.fernet import Fernet
+from django.contrib.admin.views.decorators import staff_member_required
+from django.utils.timezone import now
+from django.shortcuts import redirect
+from datetime import timedelta
+
 
 # Loggerin konfigurointi
 logger = logging.getLogger(__name__)
@@ -564,3 +569,61 @@ def send_telegram_invite_email(user, telegram_link):
         )
     except Exception as e:
         logger.error(f"Error sending email: {e}")
+        
+        
+ # ------------------------------------------
+ # Ohjauspaneeli 
+ # ------------------------------------------   
+
+# Käyttäjien hallintapaneelin näkymä
+@staff_member_required  # Vain henkilökunnan jäsenet (is_staff=True) voivat käyttää tätä
+def admin_dashboard(request):
+    # Hae kaikki käyttäjät ja heidän maksutietonsa
+    users = User.objects.prefetch_related('userprofile').all()
+    payments = Payment.objects.select_related('user').order_by('-created_at')
+
+    # Luo käyttäjien tiedot kontekstiin
+    user_data = []
+    for user in users:
+        profile = getattr(user, 'userprofile', None)
+        payment = payments.filter(user=user).first()  # Viimeisin maksu käyttäjältä
+        user_data.append({
+            'id': user.id,
+            'username': user.username,
+            'email': user.email,
+            'real_name': profile.real_name if profile else None,
+            'plan': payment.plan if payment else 'Ei suunnitelmaa',  # Näytetään "Ei suunnitelmaa", jos ei maksua
+            'payment_date': payment.created_at if payment else None,
+            'expiration_date': (
+                payment.created_at + timedelta(days=30) if payment and payment.plan == 'monthly' else (
+                    payment.created_at + timedelta(days=90) if payment and payment.plan == 'quarterly' else (
+                        payment.created_at + timedelta(days=365) if payment and payment.plan == 'annual' else None
+                    )
+                )
+            ),
+            'is_active': user.is_active,  # Näytä, onko käyttäjä aktiivinen
+        })
+
+    # Palauta hallintapaneelin HTML-malli
+    context = {
+        'users': user_data,
+        'total_users': len(users),
+    }
+    return render(request, 'web/admin_dashboard.html', context)
+
+
+# Käyttäjän aktivointi tai deaktivointi
+@staff_member_required
+def toggle_user_status(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+    user.is_active = not user.is_active  # Käännä aktiivisuustila
+    user.save()
+    return redirect('admin_dashboard')  # Palauta takaisin hallintapaneeliin
+
+
+# Käyttäjän poistaminen
+@staff_member_required
+def delete_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+    user.delete()
+    return redirect('admin_dashboard')  # Palauta takaisin hallintapaneeliin

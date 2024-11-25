@@ -14,7 +14,6 @@ urlpatterns = [
 
     # Käyttäjän hallintapaneeli
     path('dashboard/', views.dashboard_view, name='dashboard'),
-    #path('get_signal/', views.get_signal, name='get_signal'),  # Poistettu käytöstä, jos ei tarvita
 
     # API-avainten päivityssivu
     path('update-api-keys/', views.update_api_keys, name='update_api_keys'),
@@ -40,6 +39,11 @@ urlpatterns = [
     path('payment/', views.payment_subscription, name='payment_subscription'),
     path('payment/instructions/<str:plan>/', views.payment_instructions, name='payment_instructions'),  # Maksuohjeiden URL
 
-    # Coinpayments ipn Url
+    # Coinpayments IPN URL
     path('coinpayments/ipn/', views.ipn_listener, name='coinpayments_ipn_listener'),
+
+    # Hallintapaneelin polut
+    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('toggle-user-status/<int:user_id>/', views.toggle_user_status, name='toggle_user_status'),
+    path('delete-user/<int:user_id>/', views.delete_user, name='delete_user'),
 ]

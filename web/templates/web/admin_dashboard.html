@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallintapaneeli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Hallintapaneeli</h1>
+        <p>Käyttäjien kokonaismäärä: {{ total_users }}</p>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Käyttäjätunnus</th>
+                    <th>Sähköposti</th>
+                    <th>Todellinen nimi</th>
+                    <th>Suunnitelma</th>
+                    <th>Maksupäivä</th>
+                    <th>Vanhentumispäivä</th>
+                    <th>Aktiivinen</th>
+                    <th>Toiminnot</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.real_name }}</td>
+                        <td>{{ user.plan }}</td>
+                        <td>{{ user.payment_date }}</td>
+                        <td>{{ user.expiration_date }}</td>
+                        <td>{{ user.is_active|yesno:"Kyllä, Ei" }}</td>
+                        <td>
+                            <a href="{% url 'toggle_user_status' user.id %}" class="btn btn-warning btn-sm">
+                                {% if user.is_active %}Deaktivoi{% else %}Aktivoi{% endif %}
+                            </a>
+                            <a href="{% url 'delete_user' user.id %}" class="btn btn-danger btn-sm" 
+                               onclick="return confirm('Haluatko varmasti poistaa käyttäjän?');">
+                                Poista
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
