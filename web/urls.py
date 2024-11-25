@@ -1,9 +1,10 @@
 from django.urls import path
+from django.contrib import admin  # Django admin-paneelin rekisteröinti
 from django.contrib.auth import views as auth_views
 from web import views
 
 urlpatterns = [
-    # Koti- ja rekisteröintisivut
+    # Kotisivu ja rekisteröintisivut
     path('', views.index, name='index'),
     path('register/', views.register_view, name='register'),
     path('confirm/<str:token>/', views.confirm_email, name='confirm_email'),
@@ -37,13 +38,16 @@ urlpatterns = [
 
     # Maksusivujen URL:t
     path('payment/', views.payment_subscription, name='payment_subscription'),
-    path('payment/instructions/<str:plan>/', views.payment_instructions, name='payment_instructions'),  # Maksuohjeiden URL
+    path('payment/instructions/<str:plan>/', views.payment_instructions, name='payment_instructions'),
 
-    # Coinpayments IPN URL
+    # CoinPayments IPN-URL
     path('coinpayments/ipn/', views.ipn_listener, name='coinpayments_ipn_listener'),
 
     # Hallintapaneelin polut
     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('toggle-user-status/<int:user_id>/', views.toggle_user_status, name='toggle_user_status'),
     path('delete-user/<int:user_id>/', views.delete_user, name='delete_user'),
+
+    # Django Admin-paneeli
+    path('admin/', admin.site.urls),  # Tämä on Django admin-paneelin URL-osoite
 ]
