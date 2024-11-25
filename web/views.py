@@ -181,20 +181,28 @@ def dashboard_view(request):
         # Puramme API-avaimet salauksesta
         api_key = fernet.decrypt(api_key_encrypted).decode('utf-8')
         api_secret = fernet.decrypt(api_secret_encrypted).decode('utf-8')
-        logger.info("Successfully decrypted API keys.")
+        logger.info("API-avaimet on purkattu onnistuneesti.")
 
-        # Alusta Binance-asiakas
+        # Alustetaan Binance-asiakas
         client = FuturesClient(api_key, api_secret)
-        logger.info("Initialized Binance client.")
+        logger.info("Binance-asiakas on alustettu.")
 
-    
         # Hae käyttäjän Spot-tilin saldo
         account_info = client.get_account()
         spot_balance = sum(float(asset['free']) for asset in account_info['balances'] if float(asset['free']) > 0)
-        futures_balance = sum(float(balance['balance']) for balance in client.futures_account_balance() if balance['asset'] == 'USDT')
+
+        # Alustetaan Futures-tilin saldo nollaksi
+        futures_balance = 0
+
+        # Hae kaikki Futures-tilin balanssit
+        futures_balance_data = client.futures_account_balance()
+
+        # Käy läpi kaikki balanssit ja lisää ne
+        for balance in futures_balance_data:
+            if float(balance['balance']) > 0:
+                futures_balance += float(balance['balance'])  # Lisää kaikki kryptovaluutoista saadut saldot
 
         # Laske salkun muutos
-
         portfolio_change = futures_balance - spot_balance
         portfolio_change_percentage = (portfolio_change / spot_balance) * 100 if spot_balance != 0 else 0
 
@@ -203,7 +211,7 @@ def dashboard_view(request):
         for asset in account_info['balances']:
             if float(asset['free']) > 0:
                 symbol = asset['asset']
-                if symbol != 'USDT':
+                if symbol != 'USDT':  # Ei oteta huomioon USDT:tä kolikkotiedoissa
                     try:
                         ticker = client.get_symbol_ticker(symbol=symbol + 'USDT')
                         price = float(ticker['price'])
@@ -217,13 +225,13 @@ def dashboard_view(request):
                             'price_24h': price
                         })
                     except Exception as e:
-                        logger.error(f"Error fetching price data for {symbol}: {e}")
+                        logger.error(f"Virhe haettaessa hinnan tietoja symbolille {symbol}: {e}")
 
         coins_count = len(coins)
 
     except Exception as e:
-        logger.error(f"Error fetching data from Binance or decrypting keys: {e}")
-        messages.error(request, 'There was an error retrieving your account data. Please check your API settings and try again.')
+        logger.error(f"Virhe Binance-tiedoista tai avainten purkamisesta: {e}")
+        messages.error(request, 'Tapahtui virhe tilitietojen hakemisessa. Tarkista API-asetuksesi ja yritä uudelleen.')
         return render(request, 'web/dashboard.html', {
             'spot_balance': None,
             'futures_balance': None,
@@ -241,6 +249,7 @@ def dashboard_view(request):
         'coins': coins,
         'coins_count': coins_count,
     })
+
 
 
 
