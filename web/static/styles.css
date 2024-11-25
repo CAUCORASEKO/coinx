@@ -660,7 +660,15 @@ button {
     margin-bottom: 30px;  /* Lisää tilaa painikkeen alapuolelle */
 }
 
-/* Palautuspainikkeen tyyli */
+/* Palautuspainike tyyli */
+.return-dashboard-container {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center; /* Varmistaa, että nappi on keskitetty */
+}
+
 .return-dashboard-container .btn {
     font-size: 16px;
     padding: 10px 20px;
@@ -671,10 +679,9 @@ button {
     text-decoration: none;
     cursor: pointer;
     display: inline-block;
-    margin-top: 10px;  /* Lisää tilaa painikkeen yläpuolelle */
+    margin-top: 10px; /* Varmistaa, että nappi ei ole liian lähellä muita elementtejä */
 }
 
-/* Tyylit, kun kursori on painikkeen päällä */
 .return-dashboard-container .btn:hover {
-    background-color: #0056b3;
+    background-color: #0056b3; /* Muuttaa napin väriä, kun hiiri on päällä */
 }
