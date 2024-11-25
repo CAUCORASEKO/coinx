@@ -653,16 +653,17 @@ button {
 }
 
 
-/* Palautuspainike tyyli */
+/* Palautuspainike säiliö */
 .return-dashboard-container {
-    text-align: center;
-    margin-top: 30px;
-    margin-bottom: 20px;
+    text-align: center;  /* Varmistaa, että painike on keskitetty */
+    margin-top: 30px;  /* Lisää tilaa korttien ja painikkeen väliin */
+    margin-bottom: 30px;  /* Lisää tilaa painikkeen alapuolelle */
 }
 
+/* Palautuspainikkeen tyyli */
 .return-dashboard-container .btn {
     font-size: 16px;
-    padding: 30px 20px;
+    padding: 10px 20px;
     background-color: #007bff;
     color: white;
     border: none;
@@ -670,9 +671,10 @@ button {
     text-decoration: none;
     cursor: pointer;
     display: inline-block;
-    margin-top: 10px; 
+    margin-top: 10px;  /* Lisää tilaa painikkeen yläpuolelle */
 }
 
+/* Tyylit, kun kursori on painikkeen päällä */
 .return-dashboard-container .btn:hover {
     background-color: #0056b3;
 }
