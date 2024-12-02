@@ -2,47 +2,86 @@
 <html lang="fi">
 <head>
     {% load static %}
+    <!-- Lataa staattiset tiedostot, kuten tyylitiedostot ja favicon, Djangossa. -->
+    
     <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <!-- Linkki CSS-tyylitiedostoon, joka on tallennettu staattisiin tiedostoihin. -->
+    
     <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <!-- Määrittää selaimen välilehden kuvakkeen (favicon). -->
+
     <meta charset="UTF-8">
+    <!-- Määrittää merkistöstandardin UTF-8:ksi, tukee useita kieliä, kuten suomea. -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Määrittää näkymäalueen koon mobiililaitteita varten. -->
+    
     <title>Hallintapaneeli</title>
+    <!-- Verkkosivun otsikko, joka näkyy selaimen välilehdessä. -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Linkki Bootstrap-tyylikirjastoon, joka tarjoaa responsiivisuutta ja tyylejä. -->
 </head>
 <body>
     <div class="container mt-5">
+        <!-- Luo Bootstrapin avulla responsiivisen säilön, jossa on yläreunan marginaali. -->
+        
         <h1>Hallintapaneeli</h1>
+        <!-- Sivun otsikko: "Hallintapaneeli". -->
+
         <p>Käyttäjien kokonaismäärä: {{ total_users }}</p>
+        <!-- Näyttää käyttäjien kokonaismäärän muuttujan avulla. -->
 
         <table class="table table-bordered">
+            <!-- Luo taulukon, jossa on reunukset. -->
             <thead>
+                <!-- Taulukon otsikkorivi. -->
                 <tr>
                     <th>Käyttäjätunnus</th>
+                    <!-- Sarake käyttäjätunnukselle. -->
                     <th>Sähköposti</th>
+                    <!-- Sarake sähköpostille. -->
                     <th>Todellinen nimi</th>
+                    <!-- Sarake oikealle nimelle. -->
                     <th>Suunnitelma</th>
+                    <!-- Sarake käyttäjän suunnitelmalle. -->
                     <th>Maksupäivä</th>
+                    <!-- Sarake maksupäivälle. -->
                     <th>Vanhentumispäivä</th>
+                    <!-- Sarake vanhentumispäivälle. -->
                     <th>Aktiivinen</th>
+                    <!-- Sarake käyttäjän aktiivisuustilalle. -->
                     <th>Toiminnot</th>
+                    <!-- Sarake toiminnoille, kuten aktivointi ja poistaminen. -->
                 </tr>
             </thead>
             <tbody>
                 {% for user in users %}
+                    <!-- Iteroi käyttäjälistan läpi ja luo rivi jokaiselle käyttäjälle. -->
                     <tr>
                         <td>{{ user.username }}</td>
+                        <!-- Näyttää käyttäjän tunnuksen. -->
                         <td>{{ user.email }}</td>
+                        <!-- Näyttää käyttäjän sähköpostiosoitteen. -->
                         <td>{{ user.real_name }}</td>
+                        <!-- Näyttää käyttäjän oikean nimen. -->
                         <td>{{ user.plan }}</td>
+                        <!-- Näyttää käyttäjän suunnitelman. -->
                         <td>{{ user.payment_date }}</td>
+                        <!-- Näyttää käyttäjän maksupäivän. -->
                         <td>{{ user.expiration_date }}</td>
+                        <!-- Näyttää käyttäjän vanhentumispäivän. -->
                         <td>{{ user.is_active|yesno:"Kyllä, Ei" }}</td>
+                        <!-- Näyttää käyttäjän aktiivisuustilan ("Kyllä" tai "Ei"). -->
                         <td>
                             <a href="{% url 'toggle_user_status' user.id %}" class="btn btn-warning btn-sm">
+                                <!-- Linkki käyttäjän aktiivisuustilan vaihtamiseen. -->
                                 {% if user.is_active %}Deaktivoi{% else %}Aktivoi{% endif %}
+                                <!-- Näyttää tekstin "Deaktivoi" jos käyttäjä on aktiivinen, muuten "Aktivoi". -->
                             </a>
                             <a href="{% url 'delete_user' user.id %}" class="btn btn-danger btn-sm" 
                                onclick="return confirm('Haluatko varmasti poistaa käyttäjän?');">
+                                <!-- Linkki käyttäjän poistamiseen, jossa vahvistuspyyntö. -->
                                 Poista
                             </a>
                         </td>
@@ -50,6 +89,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        <!-- Sulkee taulukon. -->
     </div>
 </body>
 </html>
