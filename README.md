@@ -1,415 +1,248 @@
-# Inversor Project - Automated Crypto Trading Platform
+# Inversor — Automated Crypto Trading Platform
 
-Welcome to the Inversor project! This platform is designed for automated cryptocurrency trading, offering a user-friendly interface for both novice and professional traders. The system integrates with multiple trading platforms and APIs, providing advanced automation tools and real-time tracking of investments.
-Table of Contents
+Inversor is a full-stack automated cryptocurrency trading platform designed to manage algorithmic trading strategies, portfolio tracking, and subscription-based access in a secure and production-oriented environment.
 
- - Features
- - Technologies Used
- - Installation
- - Configuration
- - Database Migrations
- - Running the Application
- - Testing
- - Directory Structure
- - Deployment
- - License
-
-### Features
-
-**The platform offers a comprehensive set of features for cryptocurrency trading**:
-
-User Registration and Authentication: Secure account creation, login, logout, and email verification processes.
-
-**API Key Managemen**t: Users can update their API keys for integrated trading platforms like Binance.
-
-**Automated Trading Bots**: Includes support for various bots like Signal Bots, DCA Bots, TradingView Bots, and Grid Bots.
-
-**Portfolio Tracking**: Real-time tracking of spot and futures accounts, including balance and transaction history.
-
-**Payment Integration**: Payment subscription plans with integration to CoinPayments API for USDT payments.
-
-**Password and Username Recovery**: Built-in system for password resets and username recovery.
-
-**Admin Features**: Management of signals, user groups, notifications, and anti-leak measures for secure operations.
-
-Technologies Used
-
- - Framework: Django (Python)
- - Front-end: HTML, CSS, JavaScript, Chart.js
- - Database: PostgreSQL (production), SQLite (development)
- - APIs: Binance API, CoinPayments API
- - Encryption: Cryptography using Fernet for secure API key storage
- - Deployment: Railway.app for cloud deployment
-
-Installation
-
-To set up the project locally, follow these steps:
-
-**1.- Clone the Repository**:
-
-    git clone https://github.com/your-username/inversor.git 
-    cd inversor
-
-**2.- Create a Virtual Environment**:
-
-    python3 -m venv venv
-    source venv/bin/activate  # On Windows use 'venv\Scripts\activate'
-
-**3.- Install the Dependencies**:
-    
-    pip install -r requirements.txt
-
-
-## Configuration
-## Environment Variables
-
-**Make sure to configure environment variables for secure setup. Create a .env file in the root of the project and add the following**:
-
-    SECRET_KEY=your_secret_key
-    DEBUG=True
-    DATABASE_URL=your_postgresql_database_url  # For production
-    EMAIL_HOST_USER=your_email
-    EMAIL_HOST_PASSWORD=your_email_password
-    COINPAYMENTS_API_KEY=your_coinpayments_public_key
-    COINPAYMENTS_API_SECRET=your_coinpayments_private_key
-    ENCRYPTION_KEY=your_fernet_encryption_key
-
-## API Keys
-
-Ensure you have valid API keys for Binance and CoinPayments and add them to the environment as shown above.
-
-**Database Migrations**
-
-To set up the database, run the following commands:
-
-**Make Migrations**:
-     
-     python manage.py makemigrations
-
-**Migrate**:
-
-    python manage.py migrate
-
-This will create the necessary tables and structures in the database.
-
-## Running the Application
-### Development Server
-
-**To run the application locally**:
-
-    python manage.py runserver
-
-Access the application at http://127.0.0.1:8000/.
-
-## Management Commands
-
-**We have a custom management command to run the trading signals**:
-
-    python manage.py run_signals
-
-
-## Testing
-
-**To run tests and ensure everything is functioning as expected**:
-
-    python manage.py test
-
-Make sure to set up a separate testing environment and database for best practices.
-
-## Directory Structure
-
-**Here's a quick overview of the main directories and files**:
-
-**inversor/**: Root directory for Django settings and configurations.
-
-**settings.py**: Application settings (database, API keys, etc.)
-**urls.py**: Global URL routing configuration.
-**wsgi.py**: WSGI configuration for deployment.
-
-
-**web/**: Main app directory for the project.
-
-**models.py**: Defines the database models (UserProfile, PaymentTransaction, etc.)
-**views.py**: Contains the logic for handling HTTP requests and rendering templates.
-**forms.py**: Forms for user registration and API key updates.
-**templates/**: HTML templates for views like registration, login, dashboard, and more.
-**static/**: Static files such as CSS, JavaScript, and images.
-
-**management/commands/**: Custom management commands for background processes.
-
-
-## Deployment
-
-The application is configured to deploy on Railway.app. Make sure the environment variables are set in your Railway project for secure deployment.
-Steps for Deployment
-
-**Push the code to your GitHub repository.
-Link your Railway project to the repository.
-Configure the environment variables in Railway’s settings.
-Deploy and access your application through the Railway domain.**
-
-### License
-
-This project is licensed under the MIT License. See the LICENSE file for more details.
-
-
-### Deploying to Heroku using GitHub
-
-After encountering issues with the Binance API in the U.S. and Railway's hosting limitations, I migrated the project to Heroku. Below are the steps I followed to deploy the project using GitHub:
-
-    Prepare Your Repository:
-        Push your project code to a GitHub repository.
-        Ensure your .env file contains all required environment variables, but do not push it to GitHub for security reasons. These will be added to Heroku separately.
-
-    Create a Heroku App:
-        Log in to your Heroku Dashboard.
-        Click on New -> Create New App.
-        Enter a unique app name and choose your region.
-
-    Connect Your App to GitHub:
-        Go to the Deploy tab in your Heroku app.
-        Under Deployment Method, select GitHub.
-        Authenticate with GitHub if needed and search for your repository.
-        Click Connect to link the repository to your Heroku app.
-
-    Set Environment Variables:
-    Navigate to the Settings tab in your Heroku app.
-    Click Reveal Config Vars and add the following variables:
-
-         SECRET_KEY=your_secret_key
-         DEBUG=False
-         DATABASE_URL=your_postgresql_database_url
-         OINPAYMENTS_API_KEY=your_coinpayments_public_key
-         COINPAYMENTS_API_SECRET=your_coinpayments_private_key
-         ENCRYPTION_KEY=your_encryption_key
-
-
-**Enable Automatic Deployments (Optional)**:
-
-On the Deploy tab, enable Automatic Deploys to redeploy the app whenever changes are pushed to the GitHub repository.
-
-**Deploy the Application**:
-
-Scroll to the bottom of the Deploy tab.
-Select the branch you want to deploy (usually main) and click Deploy Branch.
-
-**Run Database Migrations**:
-
-Open the More dropdown in your Heroku app and select Run Console.
-Run the following commands to set up the database:
-
- python manage.py makemigrations
- python manage.py migrate
- 
-**Handle Static Files**:
-
-**Ensure that static files are properly handled using Whitenoise**:
-
-     MIDDLEWARE = [
-      'django.middleware.security.SecurityMiddleware',
-      'whitenoise.middleware.WhiteNoiseMiddleware',
-   
-    ]
-     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
-
-**Collect static files**:
-
-    heroku run python manage.py collectstatic --noinput
-
-
-**Test Your App**:
-
-Visit your app URL provided by Heroku to verify the deployment.
-
-
-
-
-# **Inversor-projekti - Automatisoitu kryptokaupankäyntialusta**
-
-Tervetuloa Inversor-projektiin! Tämä alusta on suunniteltu automatisoitua kryptovaluuttakauppaa varten, ja se tarjoaa käyttäjäystävällisen käyttöliittymän sekä aloitteleville että kokeneille treidaajille. Järjestelmä integroituu useisiin kaupankäyntialustoihin ja API-rajapintoihin, tarjoten edistyneitä automaatiotyökaluja ja reaaliaikaisen sijoitusten seurannan.
-
-## **Sisällysluettelo**
-
-- [Ominaisuudet](#ominaisuudet)
-- [Käytetyt teknologiat](#käytetyt-teknologiat)
-- [Asennus](#asennus)
-- [Konfigurointi](#konfigurointi)
-- [Tietokannan migraatiot](#tietokannan-migraatiot)
-- [Sovelluksen käynnistäminen](#sovelluksen-käynnistäminen)
-- [Testaus](#testaus)
-- [Hakemistorakenne](#hakemistorakenne)
-- [Käyttöönotto](#käyttöönotto)
-- [Lisenssi](#lisenssi)
+The project was developed as a real-world system, with emphasis on backend reliability, automation, security, and operational workflows rather than experimental or retail-focused features.
 
 ---
 
-## **Ominaisuudet**
+## Repository Scope
 
-Alusta tarjoaa kattavan valikoiman ominaisuuksia kryptokaupankäyntiin:
+This repository is shared for **portfolio and architectural demonstration purposes**.
 
-- **Käyttäjien rekisteröinti ja todennus**: Turvallinen tilin luominen, kirjautuminen, uloskirjautuminen ja sähköpostivarmennus.
-- **API-avainten hallinta**: Käyttäjät voivat päivittää API-avaimensa kaupankäyntialustoille, kuten Binanceen.
-- **Automaattiset kaupankäyntibotit**: Tuki eri bottityypeille, kuten signaalibotit, DCA-botit, TradingView-botit ja Grid-botit.
-- **Salkun seuranta**: Reaaliaikainen seuranta spot- ja futuuritileille, mukaan lukien saldo- ja tapahtumahistoria.
-- **Maksujen integrointi**: Maksusuunnitelmat CoinPayments API -integraatiolla USDT-maksuja varten.
-- **Salasanan ja käyttäjätunnuksen palautus**: Järjestelmä salasanan ja käyttäjätunnuksen palautusta varten.
-- **Ylläpito-ominaisuudet**: Signaalien hallinta, käyttäjäryhmät, ilmoitukset ja anti-leak-toiminnot turvallista käyttöä varten.
+Certain production credentials, datasets, and sensitive trading logic are intentionally omitted or simplified.  
+The goal is to showcase **system design, backend engineering practices, automation workflows, and security architecture**.
 
-## **Käytetyt teknologiat**
+---
 
-- **Framework**: Django (Python)
-- **Frontend**: HTML, CSS, JavaScript, Chart.js
-- **Tietokanta**: PostgreSQL (tuotanto), SQLite (kehitys)
-- **API:t**: Binance API, CoinPayments API
-- **Salaus**: Kryptografiaa käyttäen Fernet-salausta API-avainten turvalliseen tallennukseen
-- **Käyttöönotto**: Railway.app pilvikäyttöön
+## Core Capabilities
 
-## **Asennus**
+### Trading & Automation
+- Automated trading bots:
+  - DCA (Dollar Cost Averaging)
+  - Signal-based bots
+  - TradingView webhook bots
+  - Grid strategies
+- Spot and futures account support
+- Event-driven and scheduled execution
 
-Projektin asennus paikallisesti:
+### Portfolio & Account Management
+- Real-time portfolio tracking
+- Balance and transaction history
+- Multi-account and exchange support
 
-1. **Kloonaa repository**:
-   ```bash
-   git clone https://github.com/your-username/inversor.git
-   cd inversor
+### Security & Credential Handling
+- Encrypted API key storage using Fernet
+- Environment-based configuration
+- Secure authentication and session handling
+- Role-based access control
 
-2. **Luo virtuaaliympäristö**:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate  # Windowsissa käytä 'venv\Scripts\activate'
+### User & Subscription Management
+- User registration and authentication
+- Password and username recovery flows
+- Subscription plans with CoinPayments (USDT)
+- Admin controls for users, signals, and permissions
 
-3. **Asenna riippuvuudet**:
-   ```bash
-   pip install -r requirements.txt
+### Administrative & Operational Tools
+- Signal and user group management
+- Anti-leak and access control mechanisms
+- Operational monitoring and logging utilities
 
+---
 
-## Konfigurointi
+## Technology Stack
 
-### Ympäristömuuttujat
+### Backend
+- Python / Django
+- REST-based architecture
+- Custom management commands for automation
 
-Varmista, että ympäristömuuttujat on asetettu turvallista asennusta varten. Luo `.env`-tiedosto projektin juureen ja lisää seuraavat muuttujat:
+### Frontend
+- HTML, CSS, JavaScript
+- Chart.js for data visualization
 
-```env
-SECRET_KEY=your_secret_key
-DEBUG=True
-DATABASE_URL=your_postgresql_database_url  # tuotantoa varten
-EMAIL_HOST_USER=your_email
-EMAIL_HOST_PASSWORD=your_email_password
-COINPAYMENTS_API_KEY=your_coinpayments_public_key
-COINPAYMENTS_API_SECRET=your_coinpayments_private_key
-ENCRYPTION_KEY=your_encryption_key
+### Databases
+- PostgreSQL (production)
+- SQLite (development)
+
+### External Integrations
+- Binance API
+- CoinPayments API
+
+### Security
+- Encrypted credential storage
+- Environment-isolated secrets
+- Secure API communication
+
+### Deployment
+- Railway (initial deployment)
+- Heroku (production migration)
+- Whitenoise for static asset handling
+
+---
+
+## Local Development Setup
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/inversor.git
+cd inversor
+```
+---
+
+### 2. Create and activate a virtual environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+---
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
 ```
 
-**Muistutus**: Muista vaihtaa DEBUG tilaan False tuotantoympäristössä.
+---
 
+## Configuration
 
-## API-avaimet
+### Environment Variables
 
-Käyttäjät voivat päivittää omat Binance API -avaimensa sovelluksen käyttöliittymän kautta kirjautumisen jälkeen.
+Create a `.env` file in the project root and configure the following variables:
 
-### Tietokannan migraatiot
+SECRET_KEY=your_secret_key  
+DEBUG=True  
+DATABASE_URL=your_postgresql_database_url  
+EMAIL_HOST_USER=your_email  
+EMAIL_HOST_PASSWORD=your_email_password  
+COINPAYMENTS_API_KEY=your_coinpayments_public_key  
+COINPAYMENTS_API_SECRET=your_coinpayments_private_key  
+ENCRYPTION_KEY=your_fernet_encryption_key  
 
-Käynnistä migraatiot tietokannan alustamiseksi:
+Sensitive credentials are intentionally not included in this repository.
 
-   ```bash
-   python manage.py makemigrations
-   python manage.py migrate
-   ```
+---
 
-## Sovelluksen käynnistäminen
+## Database Migrations
 
-Käynnistä palvelin paikallisesti:
-   
-   ```bash
-   python manage.py runserver
-   ```
+Initialize the database schema by running:
 
-Avaa selaimessa osoite http://127.0.0.1:8000/ nähdäksesi sovelluksen käyttöliittymän.
-
-
-## Testaus
-
-Projektiin kuuluu useita testejä varmistamaan perustoimintojen toimivuus:
-
-   ```bash
-   python manage.py test
-   ```
-
-
-## Hakemistorakenne
-
-Projektin tärkeimmät hakemistot ja niiden tarkoitus:
-
-- web/: Pääsovellus, sisältää kaikki näkymät, mallit ja lomakkeet
-- templates/: HTML-mallipohjat käyttöliittymälle
-- static/: CSS, JavaScript ja kuvatiedostot
-- management/commands/: Mukautetut komennot, kuten kaupankäyntisignaalien analysointi
-
-## Käyttöönotto
-
-Sovellus voidaan ottaa käyttöön Railwayn kaltaisessa pilvipalvelussa. Varmista, että kaikki ympäristömuuttujat on asetettu oikein ennen käyttöönottoa.
-
-- Ympäristömuuttujien määrittäminen: Railway tarjoaa helpon tavan lisätä ympäristömuuttujat hallintapaneelista.
-- Staattisten tiedostojen hallinta: Whitenoise käsittelee staattisten tiedostojen tarjoamisen tuotantoympäristössä.
-
-**Lisenssi**
-
-Tämä projekti on lisensoitu MIT-lisenssillä. Katso lisätietoja LICENSE-tiedostosta.
-
-## Käyttöönotto Herokussa GitHubin kautta
-
-Kun kohtasin ongelmia Binance API:n kanssa Yhdysvalloissa ja Railwayn rajoitukset isännöinnissä, siirsin projektin Herokuun. Alla ovat vaiheet, joita noudatin käyttääkseni projektia GitHubin avulla:
-
-**Valmistele repository**:
-
-- Työnnä projektisi koodi GitHub-repositoryyn.
-- Varmista, että `.env`-tiedosto sisältää kaikki vaaditut ympäristömuuttujat, mutta älä työnnä tiedostoa GitHubiin turvallisuussyistä. Nämä lisätään Herokuun erikseen.
-
-**Luo Heroku-sovellus**:
-
-1. Kirjaudu sisään [Heroku Dashboardiin](https://dashboard.heroku.com/).
-2. Klikkaa **New -> Create New App**.
-3. Syötä yksilöllinen sovelluksen nimi ja valitse alue.
-
-**Yhdistä sovellus GitHubiin**:
-
-1. Siirry sovelluksesi **Deploy**-välilehteen Herokussa.
-2. Valitse **Deployment Method**-kohdasta **GitHub**.
-3. Todenna GitHub, jos sitä vaaditaan, ja etsi repositorysi.
-4. Klikkaa **Connect** yhdistääksesi repository Heroku-sovellukseen.
-
-**Lisää ympäristömuuttujat**:
-
-1. Siirry sovelluksesi **Settings**-välilehteen Herokussa.
-2. Klikkaa **Reveal Config Vars** ja lisää seuraavat muuttujat:
-
-   SECRET_KEY=your_secret_key DEBUG=False DATABASE_URL=your_postgresql_database_url COINPAYMENTS_API_KEY=your_coinpayments_public_key COINPAYMENTS_API_SECRET=your_coinpayments_private_key ENCRYPTION_KEY=your_encryption_key
-
-
-**Ota automaattiset käyttöönottopäivitykset käyttöön (valinnainen)**:
-
-- Deploy-välilehdessä ota käyttöön **Automatic Deploys**, jotta sovellus päivittyy automaattisesti, kun muutoksia työnnetään GitHub-repositoryyn.
-
-**Ota sovellus käyttöön**:
-
-1. Selaa **Deploy**-välilehden alaosaan.
-2. Valitse haara, jonka haluat ottaa käyttöön (yleensä `main`), ja napsauta **Deploy Branch**.
-
-**Aja tietokannan migraatiot**:
-
-1. Avaa **More**-valikosta **Run Console** Heroku-sovelluksessasi.
-2. Suorita seuraavat komennot tietokannan alustamiseksi:
 ```bash
- python manage.py makemigrations
- python manage.py migrate
- ```
-
-Staattisten tiedostojen käsittely:
-
-Varmista, että staattiset tiedostot käsitellään oikein Whitenoisen avulla. Lisää seuraava koodi settings.py-tiedostoon:
-
-Kerää staattiset tiedostot:
-```bash
- heroku run python manage.py collectstatic --noinput
+python manage.py makemigrations  
+python manage.py migrate  
 ```
+
+---
+
+## Running the Application
+
+### Development Server
+
+```bash
+python manage.py runserver  
+```
+
+The application will be available at:  
+
+```bash
+http://127.0.0.1:8000/
+
+```
+
+---
+
+## Management Commands
+
+Run automated trading signal processors using:
+
+```bash
+python manage.py run_signals  
+```
+
+These commands are designed for background execution and scheduled operation.
+
+---
+
+## Testing
+
+Execute the test suite with:
+
+```bash
+python manage.py test  
+```
+
+For best practices, use a separate testing database and environment.
+
+---
+
+## Project Structure Overview
+
+inversor/  
+- settings.py — global configuration and environment setup  
+- urls.py — application routing  
+- wsgi.py — deployment interface  
+
+web/  
+- models.py — database models  
+- views.py — request handling and business logic  
+- forms.py — user and API key forms  
+- templates/ — frontend templates  
+- static/ — CSS, JavaScript, and assets  
+
+management/commands/  
+- custom automation and trading commands  
+
+---
+
+## Deployment Notes
+
+This project was deployed and operated in real environments.
+
+Supported platforms:
+- Railway (initial deployment)
+- Heroku (production migration)
+
+Key deployment considerations:
+- Environment variables must be configured on the platform
+- Database migrations must be executed after deployment
+- Static files handled via Whitenoise
+
+---
+
+## License
+
+This project is licensed under the MIT License.  
+See the LICENSE file for full details.
+
+---
+
+## Final Notes
+
+This repository represents a real-world automated trading system built with a strong emphasis on:
+
+- Backend robustness and reliability
+- Secure credential and secret management
+- Automation and operational workflows
+- Production readiness and maintainability
+
+It is shared for architectural and engineering demonstration purposes, with sensitive production details intentionally omitted.
+
+Inversor is not a toy project.  
+It reflects production-minded system design, operational discipline, and security-first engineering.
+
+---
+
+## Why This Project Matters
+
+Automated trading platforms operate as financial infrastructure, not simple applications.
+
+This project demonstrates how such systems must be designed with institutional-level rigor, including:
+
+- Deterministic and auditable behavior
+- Strong security boundaries
+- Observability and operational control
+- Reliable automation under real-world constraints
+
+Inversor illustrates how engineering discipline, not speculation, defines production-grade trading systems.
