@@ -26,6 +26,20 @@ The goal is to showcase **system design, backend engineering practices, automati
 - Spot and futures account support
 - Event-driven and scheduled execution
 
+
+## Application Screenshots
+
+### Landing Page
+![Landing Page](screenshots/landing.png)
+
+### User Registration
+![User Registration](screenshots/register.png)
+
+### User Login
+![User Login](screenshots/login.png)
+
+
+
 ### Portfolio & Account Management
 - Real-time portfolio tracking
 - Balance and transaction history
